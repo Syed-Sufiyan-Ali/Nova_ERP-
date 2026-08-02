@@ -1,0 +1,43 @@
+# ── Maven ────────────────────────────────────────────────────────────
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ── IntelliJ IDEA ────────────────────────────────────────────────────
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# ── VS Code ───────────────────────────────────────────────────────────
+.vscode/
+*.code-workspace
+
+# ── Eclipse ───────────────────────────────────────────────────────────
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# ── OS ────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# ── Logs ──────────────────────────────────────────────────────────────
+logs/
+*.log
+
+# ── Sensitive config (never commit real credentials) ─────────────────
+src/main/resources/config/app-local.properties
+src/main/resources/config/app-production.properties
+
+# ── jpackage output ───────────────────────────────────────────────────
+dist/
+installer/

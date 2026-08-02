@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    MainWindow.fxml
+
+    The permanent NovaERP desktop shell: header, collapsible sidebar,
+    center content workspace, and status bar.
+
+    This shell is loaded exactly once (via Route.MAIN_WINDOW) and never
+    reloaded. Future module pages are swapped into #contentWorkspace via
+    SceneManager.navigateToContent(Route) — the header and sidebar remain
+    mounted for the lifetime of the application.
+-->
+<StackPane fx:id="rootStack" styleClass="shell-root"
+           xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="app.controllers.MainWindowController">
+
+    <BorderPane fx:id="shellRoot" styleClass="shell-border-pane">
+
+        <top>
+            <fx:include fx:id="header" source="components/Header.fxml"/>
+        </top>
+
+        <left>
+            <fx:include fx:id="sidebar" source="components/Sidebar.fxml"/>
+        </left>
+
+        <center>
+            <StackPane fx:id="contentWorkspace" styleClass="content-workspace">
+                <VBox styleClass="workspace-placeholder" alignment="CENTER" spacing="10">
+                    <Label text="NovaERP" styleClass="workspace-title"/>
+                    <Label text="Version 1.0" styleClass="workspace-version"/>
+                    <Label text="Architecture Successfully Initialized" styleClass="workspace-status"/>
+                </VBox>
+            </StackPane>
+        </center>
+
+        <bottom>
+            <fx:include fx:id="statusBar" source="components/StatusBar.fxml"/>
+        </bottom>
+
+    </BorderPane>
+
+    <!-- Loading overlay: hidden by default, toggled via WindowManager -->
+    <StackPane fx:id="loadingOverlay" styleClass="loading-overlay"
+               visible="false" managed="false" alignment="CENTER">
+        <ProgressIndicator/>
+    </StackPane>
+
+</StackPane>

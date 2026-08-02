@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    Sidebar.fxml
+
+    Dark, collapsible navigation rail. Collapsed: 70px (icon badges only).
+    Expanded: 240px (icon badge + label). Width is animated by
+    SidebarController. Menu items are visual only in Phase 1.2 — click
+    handling / routing is intentionally not wired yet.
+-->
+<VBox fx:id="sidebarRoot" styleClass="sidebar" prefWidth="70" minWidth="70"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="app.controllers.SidebarController">
+
+    <HBox styleClass="sidebar-toggle-row" alignment="CENTER_LEFT">
+        <Button fx:id="toggleBtn" styleClass="sidebar-toggle" text="&#9776;"
+                onAction="#onToggleSidebar"/>
+    </HBox>
+
+    <VBox fx:id="navItemsBox" styleClass="nav-items">
+
+        <HBox styleClass="nav-item, nav-item--active" alignment="CENTER_LEFT">
+            <Label styleClass="nav-badge" text="DA"/>
+            <Label styleClass="nav-label" text="Dashboard"/>
+        </HBox>
+
+        <HBox styleClass="nav-item" alignment="CENTER_LEFT">
+            <Label styleClass="nav-badge" text="IN"/>
+            <Label styleClass="nav-label" text="Inventory"/>
+        </HBox>
+
+        <HBox styleClass="nav-item" alignment="CENTER_LEFT">
+            <Label styleClass="nav-badge" text="SA"/>
+            <Label styleClass="nav-label" text="Sales"/>
+        </HBox>
+
+        <HBox styleClass="nav-item" alignment="CENTER_LEFT">
+            <Label styleClass="nav-badge" text="PU"/>
+            <Label styleClass="nav-label" text="Purchasing"/>
+        </HBox>
+
+        <HBox styleClass="nav-item" alignment="CENTER_LEFT">
+            <Label styleClass="nav-badge" text="MF"/>
+            <Label styleClass="nav-label" text="Manufacturing"/>
+        </HBox>
+
+        <HBox styleClass="nav-item" alignment="CENTER_LEFT">
+            <Label styleClass="nav-badge" text="FI"/>
+            <Label styleClass="nav-label" text="Finance"/>
+        </HBox>
+
+        <HBox styleClass="nav-item" alignment="CENTER_LEFT">
+            <Label styleClass="nav-badge" text="HR"/>
+            <Label styleClass="nav-label" text="Human Resources"/>
+        </HBox>
+
+        <HBox styleClass="nav-item" alignment="CENTER_LEFT">
+            <Label styleClass="nav-badge" text="RE"/>
+            <Label styleClass="nav-label" text="Reports"/>
+        </HBox>
+
+        <HBox styleClass="nav-item" alignment="CENTER_LEFT">
+            <Label styleClass="nav-badge" text="SE"/>
+            <Label styleClass="nav-label" text="Settings"/>
+        </HBox>
+
+    </VBox>
+
+</VBox>
