@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <!--
+        NovaERP Persistence Unit
+        
+        The DataSource is provided programmatically by HibernateConfig
+        using the HikariCP pool, so no JNDI or driver config is needed here.
+        
+        HBM2DDL is set to "none" for Milestone 1.1 — no ERP tables exist yet.
+        Change to "validate" once entity tables are created.
+    -->
+    <persistence-unit name="NovaERP-PU" transaction-type="RESOURCE_LOCAL">
+
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!--
+            Entity classes are registered here as modules are added.
+            Example:
+            <class>app.models.inventory.Product</class>
+        -->
+
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- DDL: none until tables are created -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
+
+            <!-- Hibernate dialect -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
+        </properties>
+
+    </persistence-unit>
+
+</persistence>

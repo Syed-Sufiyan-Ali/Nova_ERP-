@@ -1,54 +1,106 @@
 /*
- * base.css
+ * base.css — Global Resets
  *
- * Global resets and typography. No component-specific rules here —
- * see components.css and layout.css.
+ * Minimal resets that apply to every node in every scene.
+ * Keep this file lean — component styles go in components.css.
  */
 
-.root {
-    -fx-font-family: "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
-    -fx-font-size: 13px;
-    -fx-text-fill: -text-primary;
-    -fx-background-color: -bg-primary;
-}
-
-.label {
-    -fx-text-fill: -text-primary;
-}
-
-.text-muted {
-    -fx-text-fill: -text-secondary;
-}
-
-.text-accent {
-    -fx-text-fill: -accent;
-}
-
-.button {
-    -fx-cursor: hand;
-    -fx-background-radius: -radius-sm;
-    -fx-border-radius: -radius-sm;
-}
-
-.button:focused {
-    -fx-focus-color: -accent;
-    -fx-faint-focus-color: transparent;
-}
-
-.separator .line {
-    -fx-border-color: -border-color-subtle;
-    -fx-opacity: 1;
-}
-
-.scroll-bar {
+/* ── Transparent backgrounds (let theme show through) ────────────── */
+.root,
+AnchorPane,
+BorderPane,
+VBox,
+HBox,
+StackPane,
+GridPane,
+FlowPane,
+TilePane {
     -fx-background-color: transparent;
 }
 
-.scroll-bar .thumb {
-    -fx-background-color: -bg-elevated;
-    -fx-background-radius: 4;
+/* ── Default label ────────────────────────────────────────────────── */
+Label {
+    -fx-text-fill: -nova-text-primary;
+    -fx-font-size: -nova-font-size-base;
+    -fx-wrap-text: false;
+}
+
+/* ── ScrollPane ───────────────────────────────────────────────────── */
+ScrollPane {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+ScrollPane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ── ScrollBar ────────────────────────────────────────────────────── */
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
 }
 
 .scroll-bar .track {
-    -fx-background-color: transparent;
+    -fx-background-color: -nova-bg-secondary;
+    -fx-background-radius: -nova-radius-pill;
 }
+
+.scroll-bar .thumb {
+    -fx-background-color: -nova-border-strong;
+    -fx-background-radius: -nova-radius-pill;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: -nova-text-muted;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: -nova-text-muted;
+}
+
+/* ── Separator ────────────────────────────────────────────────────── */
+.separator .line {
+    -fx-border-color: -nova-border;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ── Tooltip ──────────────────────────────────────────────────────── */
+.tooltip {
+    -fx-background-color: -nova-bg-elevated;
+    -fx-text-fill: -nova-text-primary;
+    -fx-font-size: -nova-font-size-xs;
+    -fx-background-radius: -nova-radius-sm;
+    -fx-padding: 4 8 4 8;
+    -fx-effect: -nova-shadow-md;
+    -fx-border-color: -nova-border;
+    -fx-border-width: 1;
+    -fx-border-radius: -nova-radius-sm;
+}
+
+/* ── Text utility classes ─────────────────────────────────────────── */
+.text-muted      { -fx-text-fill: -nova-text-muted;     -fx-font-size: -nova-font-size-sm; }
+.text-secondary  { -fx-text-fill: -nova-text-secondary; }
+.text-accent     { -fx-text-fill: -nova-text-accent; }
+.text-success    { -fx-text-fill: -nova-success; }
+.text-warning    { -fx-text-fill: -nova-warning; }
+.text-error      { -fx-text-fill: -nova-error; }
+.text-disabled   { -fx-text-fill: -nova-text-disabled; }
+
+.text-xs    { -fx-font-size: -nova-font-size-xs; }
+.text-sm    { -fx-font-size: -nova-font-size-sm; }
+.text-base  { -fx-font-size: -nova-font-size-base; }
+.text-md    { -fx-font-size: -nova-font-size-md; }
+.text-lg    { -fx-font-size: -nova-font-size-lg; }
+.text-xl    { -fx-font-size: -nova-font-size-xl; }
+
+.text-bold  { -fx-font-weight: bold; }
+.text-upper { /* JavaFX does not support text-transform; apply in controller */ }

@@ -1,0 +1,229 @@
+/*
+ * components.css
+ *
+ * Visual styling and interactive states (colors, borders, hover/pressed
+ * states) for shell components. Structural sizing lives in layout.css.
+ */
+
+/* ── Header ─────────────────────────────────────────────────────────── */
+
+.topbar {
+    -fx-background-color: -bg-secondary;
+    -fx-border-color: transparent transparent -border-color transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.brand-logo {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
+}
+
+.brand-version {
+    -fx-font-size: 11px;
+    -fx-text-fill: -text-muted;
+}
+
+.header-meta {
+    -fx-font-size: 12px;
+    -fx-text-fill: -text-secondary;
+}
+
+.header-user {
+    -fx-font-size: 12px;
+    -fx-text-fill: -text-primary;
+    -fx-font-weight: 500;
+}
+
+.window-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-secondary;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+.window-btn:hover {
+    -fx-background-color: -bg-elevated;
+    -fx-text-fill: -text-primary;
+}
+
+.window-btn--close:hover {
+    -fx-background-color: -danger;
+    -fx-text-fill: -text-inverse;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────── */
+
+.sidebar {
+    -fx-background-color: -bg-secondary;
+    -fx-border-color: transparent -border-color transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+}
+
+.sidebar-toggle {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-secondary;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+.sidebar-toggle:hover {
+    -fx-text-fill: -text-primary;
+}
+
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: -radius-sm;
+    -fx-cursor: hand;
+}
+
+.nav-item:hover {
+    -fx-background-color: -bg-elevated;
+}
+
+.nav-item--active {
+    -fx-background-color: -accent-muted;
+    -fx-border-color: -accent transparent transparent transparent;
+    -fx-border-width: 0 0 0 3px;
+}
+
+.nav-badge {
+    -fx-background-color: -bg-elevated;
+    -fx-background-radius: -radius-sm;
+    -fx-text-fill: -text-secondary;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.nav-item--active .nav-badge {
+    -fx-background-color: -accent;
+    -fx-text-fill: -text-inverse;
+}
+
+.nav-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: -text-secondary;
+}
+
+.nav-item--active .nav-label {
+    -fx-text-fill: -text-primary;
+    -fx-font-weight: 500;
+}
+
+/* ── Content workspace ──────────────────────────────────────────────── */
+
+.content-workspace {
+    -fx-background-color: -bg-primary;
+}
+
+.workspace-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
+}
+
+.workspace-version {
+    -fx-font-size: 14px;
+    -fx-text-fill: -text-secondary;
+}
+
+.workspace-status {
+    -fx-font-size: 12px;
+    -fx-text-fill: -success;
+}
+
+/* ── Status bar ─────────────────────────────────────────────────────── */
+
+.status-bar {
+    -fx-background-color: -bg-secondary;
+    -fx-border-color: -border-color transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.status-item {
+    -fx-font-size: 11px;
+    -fx-text-fill: -text-secondary;
+}
+
+.status-item--ok {
+    -fx-text-fill: -success;
+}
+
+.status-item--warning {
+    -fx-text-fill: -warning;
+}
+
+.status-item--error {
+    -fx-text-fill: -danger;
+}
+
+/* ── Loading overlay ────────────────────────────────────────────────── */
+
+.loading-overlay {
+    -fx-background-color: rgba(32, 33, 36, 0.72);
+}
+
+/* ── Generic reusable components (for future modules) ─────────────────── */
+
+.card {
+    -fx-background-color: -bg-secondary;
+    -fx-background-radius: -radius-md;
+    -fx-border-color: -border-color;
+    -fx-border-radius: -radius-md;
+    -fx-effect: dropshadow(gaussian, -shadow-color, 12, 0, 0, 2);
+}
+
+.btn-primary {
+    -fx-background-color: -accent;
+    -fx-text-fill: -text-inverse;
+    -fx-background-radius: -radius-sm;
+    -fx-padding: 8px 16px;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -accent-hover;
+}
+
+.btn-secondary {
+    -fx-background-color: -bg-elevated;
+    -fx-text-fill: -text-primary;
+    -fx-background-radius: -radius-sm;
+    -fx-padding: 8px 16px;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: -border-color;
+}
+
+.btn-danger {
+    -fx-background-color: -danger;
+    -fx-text-fill: -text-inverse;
+    -fx-background-radius: -radius-sm;
+    -fx-padding: 8px 16px;
+}
+
+.btn-danger:hover {
+    -fx-background-color: derive(-danger, -15%);
+}
+
+.badge {
+    -fx-background-radius: 10px;
+    -fx-padding: 2px 8px;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.badge--success {
+    -fx-background-color: -success-muted;
+    -fx-text-fill: -success;
+}
+
+.badge--warning {
+    -fx-background-color: -warning-muted;
+    -fx-text-fill: -warning;
+}
+
+.badge--error {
+    -fx-background-color: -danger-muted;
+    -fx-text-fill: -danger;
+}

@@ -1,90 +1,314 @@
 /*
- * layout.css
+ * layout.css — Application Shell Layout
  *
- * Structural layout rules for the NovaERP desktop shell: sizing and
- * positioning only. Colors, borders, and interactive states live in
- * components.css.
+ * Styles for the three structural regions:
+ *   1. Header (top bar)
+ *   2. Sidebar (left navigation)
+ *   3. Status bar (bottom bar)
+ *   4. Content area
+ *
+ * No component-level styles here — those go in components.css.
  */
 
-/* ── Shell root ─────────────────────────────────────────────────────── */
+/* ════════════════════════════════════════════════════════════════════
+   HEADER
+   ════════════════════════════════════════════════════════════════════ */
 
-.shell-root {
-    -fx-background-color: -bg-primary;
+.header {
+    -fx-background-color: -nova-bg-header;
+    -fx-pref-height: 52px;
+    -fx-min-height: 52px;
+    -fx-max-height: 52px;
+    -fx-padding: 0 16px 0 0;
+    -fx-border-color: -nova-border;
+    -fx-border-width: 0 0 1px 0;
+    -fx-effect: -nova-shadow-sm;
 }
 
-.shell-border-pane {
-    -fx-background-color: -bg-primary;
+/* Brand section left side of header */
+.header-brand {
+    -fx-pref-width: 220px;
+    -fx-min-width: 220px;
+    -fx-padding: 0 16px;
+    -fx-alignment: center-left;
+    -fx-spacing: 10px;
+    -fx-background-color: -nova-bg-sidebar;
+    -fx-border-color: -nova-border;
+    -fx-border-width: 0 1px 0 0;
 }
 
-/* ── Header ─────────────────────────────────────────────────────────── */
-
-.topbar {
-    -fx-pref-height: 56px;
-    -fx-min-height: 56px;
-    -fx-max-height: 56px;
+.header-brand-name {
+    -fx-text-fill: -nova-text-primary;
+    -fx-font-size: -nova-font-size-md;
+    -fx-font-weight: bold;
 }
 
-.window-controls {
-    -fx-pref-height: 56px;
+.header-brand-version {
+    -fx-text-fill: -nova-text-muted;
+    -fx-font-size: -nova-font-size-xs;
 }
 
-.window-btn {
-    -fx-pref-width: 46px;
-    -fx-pref-height: 56px;
-    -fx-min-width: 46px;
-    -fx-background-radius: 0;
-}
-
-/* ── Sidebar ────────────────────────────────────────────────────────── */
-
-.sidebar {
-    -fx-pref-width: 70px;
-    -fx-min-width: 70px;
-}
-
-.sidebar-toggle-row {
-    -fx-pref-height: 48px;
-    -fx-min-height: 48px;
-    -fx-padding: 0 0 0 20px;
-}
-
-.nav-items {
-    -fx-padding: 8px 0 0 0;
-}
-
-.nav-item {
-    -fx-pref-height: 44px;
-    -fx-min-height: 44px;
-    -fx-padding: 0 0 0 20px;
-    -fx-spacing: 16px;
-}
-
-.nav-badge {
+/* Collapse toggle button */
+.header-toggle {
+    -fx-background-color: transparent;
+    -fx-text-fill: -nova-text-secondary;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-padding: 6px 8px;
+    -fx-background-radius: -nova-radius-sm;
+    -fx-border-width: 0;
     -fx-min-width: 28px;
-    -fx-pref-width: 28px;
+    -fx-min-height: 28px;
+}
+
+.header-toggle:hover {
+    -fx-background-color: -nova-bg-hover;
+    -fx-text-fill: -nova-text-primary;
+}
+
+/* Page breadcrumb title in header center */
+.header-page-title {
+    -fx-text-fill: -nova-text-secondary;
+    -fx-font-size: -nova-font-size-base;
+    -fx-font-weight: normal;
+}
+
+/* Right meta section */
+.header-meta {
+    -fx-spacing: 4px;
+    -fx-alignment: center-right;
+}
+
+.header-meta-label {
+    -fx-text-fill: -nova-text-muted;
+    -fx-font-size: -nova-font-size-xs;
+}
+
+.header-meta-value {
+    -fx-text-fill: -nova-text-secondary;
+    -fx-font-size: -nova-font-size-xs;
+    -fx-font-weight: bold;
+}
+
+.header-time {
+    -fx-text-fill: -nova-text-primary;
+    -fx-font-size: -nova-font-size-sm;
+    -fx-font-weight: bold;
+    -fx-padding: 0 8px;
+}
+
+.header-date {
+    -fx-text-fill: -nova-text-secondary;
+    -fx-font-size: -nova-font-size-xs;
+}
+
+/* Icon buttons in header */
+.header-icon-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -nova-text-secondary;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-padding: 6px 8px;
+    -fx-background-radius: -nova-radius-sm;
+    -fx-border-width: 0;
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+}
+
+.header-icon-btn:hover {
+    -fx-background-color: -nova-bg-hover;
+    -fx-text-fill: -nova-text-primary;
+}
+
+/* User pill in header */
+.header-user-pill {
+    -fx-background-color: -nova-bg-elevated;
+    -fx-background-radius: -nova-radius-pill;
+    -fx-padding: 4px 12px 4px 8px;
+    -fx-spacing: 6px;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-border-color: -nova-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: -nova-radius-pill;
+}
+
+.header-user-pill:hover {
+    -fx-background-color: -nova-bg-hover;
+    -fx-border-color: -nova-border-light;
+}
+
+.header-user-avatar {
+    -fx-background-color: -nova-accent;
+    -fx-background-radius: -nova-radius-pill;
+    -fx-min-width: 22px;
+    -fx-min-height: 22px;
+    -fx-max-width: 22px;
+    -fx-max-height: 22px;
     -fx-alignment: center;
 }
 
-/* ── Content workspace ──────────────────────────────────────────────── */
-
-.content-workspace {
-    -fx-padding: 24px;
+.header-user-initials {
+    -fx-text-fill: white;
+    -fx-font-size: -nova-font-size-xs;
+    -fx-font-weight: bold;
 }
 
-.workspace-placeholder {
-    -fx-max-width: 480px;
+.header-user-name {
+    -fx-text-fill: -nova-text-primary;
+    -fx-font-size: -nova-font-size-sm;
+    -fx-font-weight: bold;
 }
 
-/* ── Status bar ─────────────────────────────────────────────────────── */
-
-.status-bar {
-    -fx-pref-height: 28px;
-    -fx-min-height: 28px;
-    -fx-max-height: 28px;
+/* Header vertical divider */
+.header-divider {
+    -fx-background-color: -nova-border;
+    -fx-pref-width: 1px;
+    -fx-pref-height: 24px;
+    -fx-min-width: 1px;
+    -fx-max-width: 1px;
 }
 
-/* ── Loading overlay ────────────────────────────────────────────────── */
 
-.loading-overlay {
-    -fx-padding: 0;
+/* ════════════════════════════════════════════════════════════════════
+   SIDEBAR
+   ════════════════════════════════════════════════════════════════════ */
+
+.sidebar {
+    -fx-background-color: -nova-bg-sidebar;
+    -fx-pref-width: 220px;
+    -fx-min-width: 220px;
+    -fx-border-color: -nova-border;
+    -fx-border-width: 0 1px 0 0;
+}
+
+.sidebar--collapsed {
+    -fx-pref-width: 56px;
+    -fx-min-width: 56px;
+}
+
+/* Section label inside sidebar */
+.sidebar-section-label {
+    -fx-text-fill: -nova-text-muted;
+    -fx-font-size: -nova-font-size-2xs;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 16px 4px 16px;
+}
+
+.sidebar-bottom-section {
+    -fx-border-color: -nova-border;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 8px 0;
+}
+
+/* ── Nav items ────────────────────────────────────────────────────── */
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: -nova-text-secondary;
+    -fx-font-size: -nova-font-size-base;
+    -fx-padding: 0 16px;
+    -fx-cursor: hand;
+    -fx-alignment: center-left;
+    -fx-pref-width: infinity;
+    -fx-pref-height: 38px;
+    -fx-min-height: 38px;
+    -fx-background-radius: 0;
+    -fx-border-width: 0;
+    -fx-graphic-text-gap: 10px;
+}
+
+.nav-item:hover {
+    -fx-background-color: -nova-bg-hover;
+    -fx-text-fill: -nova-text-primary;
+}
+
+.nav-item--active {
+    -fx-background-color: -nova-accent-subtle;
+    -fx-text-fill: -nova-text-accent;
+    -fx-font-weight: bold;
+    -fx-border-color: -nova-accent;
+    -fx-border-width: 0 0 0 3px;
+    -fx-padding: 0 16px 0 13px;
+}
+
+.nav-item--active:hover {
+    -fx-background-color: -nova-bg-active;
+}
+
+.nav-item--disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+/* ── Nav icon labels ──────────────────────────────────────────────── */
+.nav-icon {
+    -fx-font-size: 14px;
+    -fx-min-width: 20px;
+    -fx-max-width: 20px;
+    -fx-alignment: center;
+    -fx-text-fill: inherit;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════
+   CONTENT AREA
+   ════════════════════════════════════════════════════════════════════ */
+
+.content-area {
+    -fx-background-color: -nova-bg-primary;
+}
+
+.content-scroll {
+    -fx-background-color: -nova-bg-primary;
+    -fx-border-width: 0;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════
+   STATUS BAR
+   ════════════════════════════════════════════════════════════════════ */
+
+.statusbar {
+    -fx-background-color: -nova-bg-statusbar;
+    -fx-pref-height: 26px;
+    -fx-min-height: 26px;
+    -fx-max-height: 26px;
+    -fx-padding: 0 12px;
+    -fx-spacing: 16px;
+    -fx-alignment: center-left;
+    -fx-border-color: -nova-border;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.statusbar-item {
+    -fx-spacing: 4px;
+    -fx-alignment: center-left;
+}
+
+.statusbar-label {
+    -fx-text-fill: -nova-text-muted;
+    -fx-font-size: -nova-font-size-xs;
+}
+
+.statusbar-value {
+    -fx-text-fill: -nova-text-secondary;
+    -fx-font-size: -nova-font-size-xs;
+    -fx-font-weight: bold;
+}
+
+.statusbar-indicator {
+    -fx-font-size: 8px;
+    -fx-padding: 0 2px 0 0;
+}
+
+.statusbar-indicator--online  { -fx-text-fill: -nova-success; }
+.statusbar-indicator--offline { -fx-text-fill: -nova-error; }
+.statusbar-indicator--warning { -fx-text-fill: -nova-warning; }
+
+.statusbar-divider {
+    -fx-background-color: -nova-border;
+    -fx-pref-width: 1px;
+    -fx-pref-height: 14px;
+    -fx-min-width: 1px;
+    -fx-max-width: 1px;
 }

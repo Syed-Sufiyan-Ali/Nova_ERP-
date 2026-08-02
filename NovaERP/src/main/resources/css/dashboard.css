@@ -1,10 +1,198 @@
 /*
- * dashboard.css
+ * dashboard.css — Dashboard Screen Styles
  *
- * Reserved for the Dashboard module. Out of scope for Phase 1.2 (the
- * shell only shows a placeholder in the content workspace — see
- * .workspace-title / .workspace-version / .workspace-status in
- * components.css). Not loaded globally by SceneManager; a future
- * Dashboard route will apply this stylesheet itself, the same way
- * per-page stylesheets should be added for every module that follows.
+ * KPI cards, section headers, activity table, quick actions.
+ * Loaded in addition to theme/base/layout/components.
  */
+
+/* ── Page root ────────────────────────────────────────────────────── */
+.dashboard-root {
+    -fx-background-color: -nova-bg-primary;
+    -fx-padding: 24px;
+    -fx-spacing: 20px;
+}
+
+/* ── Page header row ──────────────────────────────────────────────── */
+.dashboard-page-title {
+    -fx-text-fill: -nova-text-primary;
+    -fx-font-size: -nova-font-size-xl;
+    -fx-font-weight: bold;
+}
+
+.dashboard-page-subtitle {
+    -fx-text-fill: -nova-text-secondary;
+    -fx-font-size: -nova-font-size-sm;
+}
+
+/* ── Section label ────────────────────────────────────────────────── */
+.section-label {
+    -fx-text-fill: -nova-text-muted;
+    -fx-font-size: -nova-font-size-xs;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 2px 0;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   KPI CARDS
+   ════════════════════════════════════════════════════════════════════ */
+
+.kpi-card {
+    -fx-background-color: -nova-bg-card;
+    -fx-background-radius: -nova-radius-lg;
+    -fx-border-color: -nova-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: -nova-radius-lg;
+    -fx-effect: -nova-shadow-sm;
+    -fx-padding: 18px 20px;
+    -fx-spacing: 12px;
+    -fx-pref-height: 120px;
+    -fx-min-height: 120px;
+}
+
+.kpi-card:hover {
+    -fx-background-color: -nova-bg-elevated;
+    -fx-border-color: -nova-border-light;
+    -fx-effect: -nova-shadow-md;
+}
+
+/* Colored left accent stripe */
+.kpi-accent-stripe {
+    -fx-background-radius: -nova-radius-pill;
+    -fx-pref-width: 4px;
+    -fx-min-width: 4px;
+    -fx-max-width: 4px;
+    -fx-pref-height: 44px;
+    -fx-min-height: 44px;
+    -fx-max-height: 44px;
+}
+
+.kpi-accent-stripe--blue   { -fx-background-color: -nova-accent; }
+.kpi-accent-stripe--green  { -fx-background-color: -nova-success; }
+.kpi-accent-stripe--orange { -fx-background-color: -nova-warning; }
+.kpi-accent-stripe--cyan   { -fx-background-color: -nova-info; }
+.kpi-accent-stripe--red    { -fx-background-color: -nova-error; }
+.kpi-accent-stripe--purple { -fx-background-color: #A855F7; }
+
+/* Icon circle */
+.kpi-icon-circle {
+    -fx-background-radius: -nova-radius-md;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+    -fx-alignment: center;
+}
+
+.kpi-icon-circle--blue   { -fx-background-color: -nova-accent-subtle; }
+.kpi-icon-circle--green  { -fx-background-color: -nova-success-bg; }
+.kpi-icon-circle--orange { -fx-background-color: -nova-warning-bg; }
+.kpi-icon-circle--cyan   { -fx-background-color: -nova-info-bg; }
+.kpi-icon-circle--red    { -fx-background-color: -nova-error-bg; }
+
+.kpi-icon {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.kpi-icon--blue   { -fx-text-fill: -nova-accent; }
+.kpi-icon--green  { -fx-text-fill: -nova-success; }
+.kpi-icon--orange { -fx-text-fill: -nova-warning; }
+.kpi-icon--cyan   { -fx-text-fill: -nova-info; }
+.kpi-icon--red    { -fx-text-fill: -nova-error; }
+.kpi-icon--purple { -fx-text-fill: #A855F7; }
+
+.kpi-label {
+    -fx-text-fill: -nova-text-muted;
+    -fx-font-size: -nova-font-size-xs;
+    -fx-font-weight: bold;
+}
+
+.kpi-value {
+    -fx-text-fill: -nova-text-primary;
+    -fx-font-size: -nova-font-size-xxl;
+    -fx-font-weight: bold;
+}
+
+.kpi-delta {
+    -fx-font-size: -nova-font-size-xs;
+    -fx-font-weight: bold;
+}
+
+.kpi-delta--up   { -fx-text-fill: -nova-success; }
+.kpi-delta--down { -fx-text-fill: -nova-error; }
+.kpi-delta--flat { -fx-text-fill: -nova-text-muted; }
+
+.kpi-footer {
+    -fx-text-fill: -nova-text-muted;
+    -fx-font-size: -nova-font-size-xs;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   SYSTEM STATUS CARD
+   ════════════════════════════════════════════════════════════════════ */
+
+.system-status-row {
+    -fx-alignment: center-left;
+    -fx-spacing: 8px;
+    -fx-padding: 5px 0;
+}
+
+.status-dot {
+    -fx-font-size: 9px;
+}
+
+.status-dot--ok      { -fx-text-fill: -nova-success; }
+.status-dot--warn    { -fx-text-fill: -nova-warning; }
+.status-dot--error   { -fx-text-fill: -nova-error; }
+
+.status-row-label {
+    -fx-text-fill: -nova-text-secondary;
+    -fx-font-size: -nova-font-size-sm;
+}
+
+.status-row-value {
+    -fx-text-fill: -nova-text-primary;
+    -fx-font-size: -nova-font-size-sm;
+    -fx-font-weight: bold;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   QUICK ACTIONS CARD
+   ════════════════════════════════════════════════════════════════════ */
+
+.quick-action-btn {
+    -fx-background-color: -nova-bg-elevated;
+    -fx-text-fill: -nova-text-secondary;
+    -fx-font-size: -nova-font-size-sm;
+    -fx-padding: 10px 14px;
+    -fx-background-radius: -nova-radius-md;
+    -fx-cursor: hand;
+    -fx-border-color: -nova-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: -nova-radius-md;
+    -fx-alignment: center;
+    -fx-pref-width: 100px;
+    -fx-pref-height: 64px;
+    -fx-graphic-text-gap: 4px;
+    -fx-content-display: top;
+}
+
+.quick-action-btn:hover {
+    -fx-background-color: -nova-accent-subtle;
+    -fx-text-fill: -nova-text-accent;
+    -fx-border-color: -nova-accent;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   EMPTY STATE
+   ════════════════════════════════════════════════════════════════════ */
+
+.empty-state-icon  { -fx-text-fill: -nova-text-muted; -fx-font-size: 42px; }
+.empty-state-title { -fx-text-fill: -nova-text-secondary; -fx-font-size: -nova-font-size-lg; -fx-font-weight: bold; }
+.empty-state-msg   { -fx-text-fill: -nova-text-muted; -fx-font-size: -nova-font-size-sm; -fx-wrap-text: true; -fx-text-alignment: center; }
+
+/* ── Version footer ───────────────────────────────────────────────── */
+.version-label {
+    -fx-text-fill: -nova-text-muted;
+    -fx-font-size: -nova-font-size-xs;
+}

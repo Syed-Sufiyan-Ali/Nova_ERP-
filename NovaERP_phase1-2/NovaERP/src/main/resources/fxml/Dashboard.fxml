@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    Dashboard.fxml — NovaERP Main Dashboard
+    Phase 1.2.5 — Professional UI Polish
+
+    Layout:
+      ┌──────────────────────────────────────────────────┐
+      │  Page header (title + subtitle + date badge)     │
+      ├──────────────────────────────────────────────────┤
+      │  KPI Row 1: Sales | Revenue | Inventory | Stock  │
+      ├──────────────────────────────────────────────────┤
+      │  KPI Row 2: Orders | Production | Employees      │
+      ├──────────────────────────────────────────────────┤
+      │  Bottom Row: System Status | Quick Actions       │
+      └──────────────────────────────────────────────────┘
+
+    Controller: app.controllers.DashboardController
+-->
+<ScrollPane
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="app.controllers.DashboardController"
+    fitToWidth="true"
+    fitToHeight="false"
+    hbarPolicy="NEVER"
+    styleClass="content-scroll">
+
+    <VBox styleClass="dashboard-root" spacing="20">
+
+        <!-- ══════════════════════════════════════════════════════════
+             PAGE HEADER
+             ══════════════════════════════════════════════════════════ -->
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                <Label text="Dashboard" styleClass="dashboard-page-title"/>
+                <Label text="Welcome back, Administrator. Here's what's happening today."
+                       styleClass="dashboard-page-subtitle"/>
+            </VBox>
+            <Label text="LIVE" styleClass="badge badge--success"/>
+        </HBox>
+
+        <!-- ══════════════════════════════════════════════════════════
+             KPI ROW 1 — 4 cards
+             ══════════════════════════════════════════════════════════ -->
+        <Label text="TODAY'S OVERVIEW" styleClass="section-label"/>
+
+        <GridPane hgap="16" vgap="0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+            </columnConstraints>
+
+            <!-- ── Card: Today's Sales ───────────────────────────── -->
+            <VBox styleClass="kpi-card" spacing="0" GridPane.columnIndex="0">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Region styleClass="kpi-accent-stripe kpi-accent-stripe--blue"/>
+                    <StackPane styleClass="kpi-icon-circle kpi-icon-circle--blue">
+                        <Label text="$" styleClass="kpi-icon kpi-icon--blue"/>
+                    </StackPane>
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label text="TODAY'S SALES" styleClass="kpi-label"/>
+                        <Label fx:id="kpiSalesValue" text="—" styleClass="kpi-value"/>
+                    </VBox>
+                </HBox>
+                <Label fx:id="kpiSalesDelta" text="" styleClass="kpi-delta kpi-delta--flat"
+                       style="-fx-padding: 8px 0 0 16px;"/>
+            </VBox>
+
+            <!-- ── Card: Monthly Revenue ─────────────────────────── -->
+            <VBox styleClass="kpi-card" spacing="0" GridPane.columnIndex="1">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Region styleClass="kpi-accent-stripe kpi-accent-stripe--green"/>
+                    <StackPane styleClass="kpi-icon-circle kpi-icon-circle--green">
+                        <Label text="₨" styleClass="kpi-icon kpi-icon--green"/>
+                    </StackPane>
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label text="MONTHLY REVENUE" styleClass="kpi-label"/>
+                        <Label fx:id="kpiRevenueValue" text="—" styleClass="kpi-value"/>
+                    </VBox>
+                </HBox>
+                <Label fx:id="kpiRevenueDelta" text="" styleClass="kpi-delta kpi-delta--flat"
+                       style="-fx-padding: 8px 0 0 16px;"/>
+            </VBox>
+
+            <!-- ── Card: Inventory Value ─────────────────────────── -->
+            <VBox styleClass="kpi-card" spacing="0" GridPane.columnIndex="2">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Region styleClass="kpi-accent-stripe kpi-accent-stripe--cyan"/>
+                    <StackPane styleClass="kpi-icon-circle kpi-icon-circle--cyan">
+                        <Label text="◫" styleClass="kpi-icon kpi-icon--cyan"/>
+                    </StackPane>
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label text="INVENTORY VALUE" styleClass="kpi-label"/>
+                        <Label fx:id="kpiInventoryValue" text="—" styleClass="kpi-value"/>
+                    </VBox>
+                </HBox>
+                <Label fx:id="kpiInventoryDelta" text="" styleClass="kpi-delta kpi-delta--flat"
+                       style="-fx-padding: 8px 0 0 16px;"/>
+            </VBox>
+
+            <!-- ── Card: Low Stock Items ─────────────────────────── -->
+            <VBox styleClass="kpi-card" spacing="0" GridPane.columnIndex="3">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Region styleClass="kpi-accent-stripe kpi-accent-stripe--orange"/>
+                    <StackPane styleClass="kpi-icon-circle kpi-icon-circle--orange">
+                        <Label text="⚠" styleClass="kpi-icon kpi-icon--orange"/>
+                    </StackPane>
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label text="LOW STOCK ITEMS" styleClass="kpi-label"/>
+                        <Label fx:id="kpiLowStockValue" text="—" styleClass="kpi-value"/>
+                    </VBox>
+                </HBox>
+                <Label text="Requires attention" styleClass="kpi-footer"
+                       style="-fx-padding: 8px 0 0 16px;"/>
+            </VBox>
+        </GridPane>
+
+        <!-- ══════════════════════════════════════════════════════════
+             KPI ROW 2 — 3 cards
+             ══════════════════════════════════════════════════════════ -->
+        <Label text="OPERATIONS" styleClass="section-label"/>
+
+        <GridPane hgap="16" vgap="0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.34"/>
+            </columnConstraints>
+
+            <!-- ── Card: Pending Orders ──────────────────────────── -->
+            <VBox styleClass="kpi-card" spacing="0" GridPane.columnIndex="0">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Region styleClass="kpi-accent-stripe kpi-accent-stripe--purple"/>
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label text="PENDING ORDERS" styleClass="kpi-label"/>
+                        <Label fx:id="kpiOrdersValue" text="—" styleClass="kpi-value"/>
+                    </VBox>
+                </HBox>
+                <Label fx:id="kpiOrdersDelta" text="" styleClass="kpi-delta kpi-delta--flat"
+                       style="-fx-padding: 8px 0 0 16px;"/>
+            </VBox>
+
+            <!-- ── Card: Production Jobs ─────────────────────────── -->
+            <VBox styleClass="kpi-card" spacing="0" GridPane.columnIndex="1">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Region styleClass="kpi-accent-stripe kpi-accent-stripe--cyan"/>
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label text="ACTIVE PRODUCTION JOBS" styleClass="kpi-label"/>
+                        <Label fx:id="kpiProductionValue" text="—" styleClass="kpi-value"/>
+                    </VBox>
+                </HBox>
+                <Label text="Jobs in progress" styleClass="kpi-footer"
+                       style="-fx-padding: 8px 0 0 16px;"/>
+            </VBox>
+
+            <!-- ── Card: Employees ───────────────────────────────── -->
+            <VBox styleClass="kpi-card" spacing="0" GridPane.columnIndex="2">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Region styleClass="kpi-accent-stripe kpi-accent-stripe--green"/>
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label text="TOTAL EMPLOYEES" styleClass="kpi-label"/>
+                        <Label fx:id="kpiEmployeesValue" text="—" styleClass="kpi-value"/>
+                    </VBox>
+                </HBox>
+                <Label text="Active staff" styleClass="kpi-footer"
+                       style="-fx-padding: 8px 0 0 16px;"/>
+            </VBox>
+        </GridPane>
+
+        <!-- ══════════════════════════════════════════════════════════
+             BOTTOM ROW — System Status + Quick Actions
+             ══════════════════════════════════════════════════════════ -->
+        <HBox spacing="16">
+
+            <!-- System Status card -->
+            <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                <Label text="SYSTEM STATUS" styleClass="section-label"/>
+
+                <HBox styleClass="system-status-row">
+                    <Label text="●" styleClass="status-dot status-dot--ok"/>
+                    <Label text="Database" styleClass="status-row-label" style="-fx-padding: 0 0 0 6px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="statusDbValue" text="Connected" styleClass="status-row-value"/>
+                </HBox>
+
+                <HBox styleClass="system-status-row">
+                    <Label text="●" styleClass="status-dot status-dot--warn"/>
+                    <Label text="Environment" styleClass="status-row-label" style="-fx-padding: 0 0 0 6px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="statusEnvValue" text="DEVELOPMENT" styleClass="status-row-value text-warning"/>
+                </HBox>
+
+                <HBox styleClass="system-status-row">
+                    <Label text="●" styleClass="status-dot status-dot--ok"/>
+                    <Label text="Java Version" styleClass="status-row-label" style="-fx-padding: 0 0 0 6px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="statusJavaValue" text="21" styleClass="status-row-value"/>
+                </HBox>
+
+                <HBox styleClass="system-status-row">
+                    <Label text="●" styleClass="status-dot status-dot--ok"/>
+                    <Label text="Memory Usage" styleClass="status-row-label" style="-fx-padding: 0 0 0 6px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="statusMemValue" text="— MB" styleClass="status-row-value"/>
+                </HBox>
+
+                <HBox styleClass="system-status-row">
+                    <Label text="●" styleClass="status-dot status-dot--ok"/>
+                    <Label text="Application" styleClass="status-row-label" style="-fx-padding: 0 0 0 6px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="statusAppVersion" text="NovaERP" styleClass="status-row-value"/>
+                </HBox>
+            </VBox>
+
+            <!-- Quick Actions card -->
+            <VBox styleClass="card" spacing="12" prefWidth="300" minWidth="260">
+                <Label text="QUICK ACTIONS" styleClass="section-label"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <VBox styleClass="quick-action-btn" alignment="CENTER" spacing="4">
+                        <Label text="+" style="-fx-font-size: 20px; -fx-text-fill: -nova-text-secondary;"/>
+                        <Label text="New Order" styleClass="text-xs text-muted"/>
+                    </VBox>
+                    <VBox styleClass="quick-action-btn" alignment="CENTER" spacing="4">
+                        <Label text="◫" style="-fx-font-size: 16px; -fx-text-fill: -nova-text-secondary;"/>
+                        <Label text="Inventory" styleClass="text-xs text-muted"/>
+                    </VBox>
+                    <VBox styleClass="quick-action-btn" alignment="CENTER" spacing="4">
+                        <Label text="◧" style="-fx-font-size: 16px; -fx-text-fill: -nova-text-secondary;"/>
+                        <Label text="Reports" styleClass="text-xs text-muted"/>
+                    </VBox>
+                    <VBox styleClass="quick-action-btn" alignment="CENTER" spacing="4">
+                        <Label text="◌" style="-fx-font-size: 16px; -fx-text-fill: -nova-text-secondary;"/>
+                        <Label text="Settings" styleClass="text-xs text-muted"/>
+                    </VBox>
+                </HBox>
+                <Label text="Modules become active in upcoming milestones."
+                       styleClass="text-muted text-xs" wrapText="true"/>
+            </VBox>
+
+        </HBox>
+
+        <!-- Footer -->
+        <HBox alignment="CENTER_RIGHT">
+            <Label fx:id="appVersionLabel" text="" styleClass="version-label"/>
+        </HBox>
+
+    </VBox>
+</ScrollPane>

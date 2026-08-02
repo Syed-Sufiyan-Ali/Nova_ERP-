@@ -1,0 +1,19 @@
+-- ═══════════════════════════════════════════════════════════════════
+--  NovaERP — Schema Placeholder
+--  Milestone 1.1: No ERP tables created yet.
+--
+--  Future milestones will add migration scripts here.
+--  Recommended naming convention:
+--    V1.0__create_schema.sql
+--    V1.1__create_products_table.sql
+--    V1.2__create_inventory_table.sql
+--
+--  This file is intentionally empty.
+-- ═══════════════════════════════════════════════════════════════════
+
+-- Only the database itself needs to exist.
+-- Create it manually before starting the application:
+--
+--   CREATE DATABASE IF NOT EXISTS nova_erp
+--     CHARACTER SET utf8mb4
+--     COLLATE utf8mb4_unicode_ci;

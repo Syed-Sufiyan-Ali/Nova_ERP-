@@ -1,0 +1,90 @@
+/*
+ * layout.css
+ *
+ * Structural layout rules for the NovaERP desktop shell: sizing and
+ * positioning only. Colors, borders, and interactive states live in
+ * components.css.
+ */
+
+/* ── Shell root ─────────────────────────────────────────────────────── */
+
+.shell-root {
+    -fx-background-color: -bg-primary;
+}
+
+.shell-border-pane {
+    -fx-background-color: -bg-primary;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────── */
+
+.topbar {
+    -fx-pref-height: 56px;
+    -fx-min-height: 56px;
+    -fx-max-height: 56px;
+}
+
+.window-controls {
+    -fx-pref-height: 56px;
+}
+
+.window-btn {
+    -fx-pref-width: 46px;
+    -fx-pref-height: 56px;
+    -fx-min-width: 46px;
+    -fx-background-radius: 0;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────── */
+
+.sidebar {
+    -fx-pref-width: 70px;
+    -fx-min-width: 70px;
+}
+
+.sidebar-toggle-row {
+    -fx-pref-height: 48px;
+    -fx-min-height: 48px;
+    -fx-padding: 0 0 0 20px;
+}
+
+.nav-items {
+    -fx-padding: 8px 0 0 0;
+}
+
+.nav-item {
+    -fx-pref-height: 44px;
+    -fx-min-height: 44px;
+    -fx-padding: 0 0 0 20px;
+    -fx-spacing: 16px;
+}
+
+.nav-badge {
+    -fx-min-width: 28px;
+    -fx-pref-width: 28px;
+    -fx-alignment: center;
+}
+
+/* ── Content workspace ──────────────────────────────────────────────── */
+
+.content-workspace {
+    -fx-padding: 24px;
+}
+
+.workspace-placeholder {
+    -fx-max-width: 480px;
+}
+
+/* ── Status bar ─────────────────────────────────────────────────────── */
+
+.status-bar {
+    -fx-pref-height: 28px;
+    -fx-min-height: 28px;
+    -fx-max-height: 28px;
+}
+
+/* ── Loading overlay ────────────────────────────────────────────────── */
+
+.loading-overlay {
+    -fx-padding: 0;
+}

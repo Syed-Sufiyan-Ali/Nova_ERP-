@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    Dashboard.fxml
+    Main dashboard screen — Milestone 1.1 shell only.
+    KPI cards, charts, and quick-action panels added in future milestones.
+
+    Controller: app.controllers.DashboardController
+-->
+<VBox
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="app.controllers.DashboardController"
+    styleClass="dashboard-root"
+    spacing="24">
+
+    <!-- ── Page header ───────────────────────────────────────────── -->
+    <VBox styleClass="dashboard-header" spacing="4">
+        <Label text="Dashboard" styleClass="dashboard-title"/>
+        <Label text="Welcome to NovaERP. Modules will appear here as they are activated."
+               styleClass="dashboard-subtitle"/>
+    </VBox>
+
+    <!-- ── KPI card row (placeholder) ────────────────────────────── -->
+    <HBox spacing="16">
+
+        <!-- Card 1 -->
+        <VBox styleClass="kpi-card" spacing="8" alignment="CENTER_LEFT">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <VBox styleClass="kpi-accent-bar"/>
+                <VBox spacing="2">
+                    <Label text="TOTAL PRODUCTS" styleClass="kpi-label"/>
+                    <Label text="—" styleClass="kpi-value"/>
+                </VBox>
+            </HBox>
+            <Label text="Inventory module not active" styleClass="text-muted"/>
+        </VBox>
+
+        <!-- Card 2 -->
+        <VBox styleClass="kpi-card" spacing="8" alignment="CENTER_LEFT">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <VBox styleClass="kpi-accent-bar"
+                      style="-fx-background-color: #22C55E;"/>
+                <VBox spacing="2">
+                    <Label text="OPEN ORDERS" styleClass="kpi-label"/>
+                    <Label text="—" styleClass="kpi-value"/>
+                </VBox>
+            </HBox>
+            <Label text="Sales module not active" styleClass="text-muted"/>
+        </VBox>
+
+        <!-- Card 3 -->
+        <VBox styleClass="kpi-card" spacing="8" alignment="CENTER_LEFT">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <VBox styleClass="kpi-accent-bar"
+                      style="-fx-background-color: #F59E0B;"/>
+                <VBox spacing="2">
+                    <Label text="ACTIVE BATCHES" styleClass="kpi-label"/>
+                    <Label text="—" styleClass="kpi-value"/>
+                </VBox>
+            </HBox>
+            <Label text="Manufacturing module not active" styleClass="text-muted"/>
+        </VBox>
+
+        <!-- Card 4 -->
+        <VBox styleClass="kpi-card" spacing="8" alignment="CENTER_LEFT">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <VBox styleClass="kpi-accent-bar"
+                      style="-fx-background-color: #38BDF8;"/>
+                <VBox spacing="2">
+                    <Label text="RAW MATERIALS" styleClass="kpi-label"/>
+                    <Label text="—" styleClass="kpi-value"/>
+                </VBox>
+            </HBox>
+            <Label text="Inventory module not active" styleClass="text-muted"/>
+        </VBox>
+
+    </HBox>
+
+    <!-- ── Empty state ────────────────────────────────────────────── -->
+    <StackPane VBox.vgrow="ALWAYS">
+        <VBox styleClass="empty-state" alignment="CENTER" spacing="16">
+            <Label text="◈" styleClass="empty-state-icon"/>
+            <Label text="Foundation Ready" styleClass="empty-state-title"/>
+            <Label text="The application infrastructure is running successfully.&#10;Business modules will be activated in upcoming milestones."
+                   styleClass="empty-state-message"
+                   wrapText="true"
+                   maxWidth="400"/>
+        </VBox>
+    </StackPane>
+
+    <!-- ── Footer ─────────────────────────────────────────────────── -->
+    <HBox alignment="CENTER_RIGHT">
+        <Label fx:id="appVersionLabel"
+               styleClass="version-label"/>
+    </HBox>
+
+</VBox>

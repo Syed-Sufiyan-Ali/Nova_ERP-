@@ -1,0 +1,54 @@
+/*
+ * base.css
+ *
+ * Global resets and typography. No component-specific rules here —
+ * see components.css and layout.css.
+ */
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -text-primary;
+    -fx-background-color: -bg-primary;
+}
+
+.label {
+    -fx-text-fill: -text-primary;
+}
+
+.text-muted {
+    -fx-text-fill: -text-secondary;
+}
+
+.text-accent {
+    -fx-text-fill: -accent;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-background-radius: -radius-sm;
+    -fx-border-radius: -radius-sm;
+}
+
+.button:focused {
+    -fx-focus-color: -accent;
+    -fx-faint-focus-color: transparent;
+}
+
+.separator .line {
+    -fx-border-color: -border-color-subtle;
+    -fx-opacity: 1;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -bg-elevated;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+}

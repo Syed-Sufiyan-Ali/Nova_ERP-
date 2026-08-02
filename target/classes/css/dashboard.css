@@ -1,0 +1,10 @@
+/*
+ * dashboard.css
+ *
+ * Reserved for the Dashboard module. Out of scope for Phase 1.2 (the
+ * shell only shows a placeholder in the content workspace — see
+ * .workspace-title / .workspace-version / .workspace-status in
+ * components.css). Not loaded globally by SceneManager; a future
+ * Dashboard route will apply this stylesheet itself, the same way
+ * per-page stylesheets should be added for every module that follows.
+ */
