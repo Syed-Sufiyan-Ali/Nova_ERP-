@@ -42,6 +42,9 @@ public final class SceneManager {
 
     private Stage primaryStage;
     private final NavigationHistory history = new NavigationHistory();
+    void setNavigationHistory(NavigationHistory navigationHistory) {
+    // Placeholder for Phase 1.3B
+}
 
     // Phase 1.2 — the shell's content workspace, registered by MainWindowController
     // once the shell has finished loading. Future module pages are loaded into
@@ -82,35 +85,7 @@ public final class SceneManager {
      * @param route the target route
      */
     public void navigateTo(Route route) {
-        log.info("Navigating to route: {}", route);
-
-        // Notify current controller it is being unloaded
-        notifyUnload();
-
-        // Load new scene
-        FXMLLoader loader = ResourceLoader.createLoader(route.getFxmlPath());
-        Parent root;
-        try {
-            root = loader.load();
-        } catch (IOException e) {
-            throw new app.exceptions.AppException(
-                    "SCENE_LOAD_ERROR",
-                    "Failed to load scene for route: " + route, e);
-        }
-
-        Scene scene = buildScene(root);
-
-        // Update stage
-        primaryStage.setTitle(route.getTitle());
-        primaryStage.setScene(scene);
-
-        // Record in history
-        history.push(route);
-
-        // Notify new controller it has been loaded
-        notifyLoad(loader);
-
-        log.info("Scene set: {}", route.getTitle());
+        NavigationService.getInstance().navigateTo(route);
     }
 
     /**
@@ -118,22 +93,46 @@ public final class SceneManager {
      * Does nothing if there is no history.
      */
     public void goBack() {
-        history.back().ifPresentOrElse(
-                this::navigateTo,
-                () -> log.debug("Cannot go back — no history.")
-        );
-    }
+    NavigationService.getInstance().back();
+}
 
     /**
      * Navigates forward (if back was previously called).
      */
-    public void goForward() {
-        history.forward().ifPresentOrElse(
-                this::navigateTo,
-                () -> log.debug("Cannot go forward — no forward history.")
-        );
+  public void goForward() {
+    NavigationService.getInstance().forward();
+}
+/**
+ * Internal scene loader.
+ * Called only by NavigationService after history and listeners
+ * have already been processed.
+ */
+void loadScene(Route route) {
+
+    log.debug("SceneManager.loadScene({})", route);
+
+    notifyUnload();
+
+    FXMLLoader loader = ResourceLoader.createLoader(route.getFxmlPath());
+
+    Parent root;
+
+    try {
+        root = loader.load();
+    } catch (IOException e) {
+        throw new NavigationService.NavigationException(
+                "Failed to load FXML for route " + route, e);
     }
 
+    Scene scene = buildScene(root);
+
+    primaryStage.setTitle(route.getTitle());
+    primaryStage.setScene(scene);
+
+    notifyLoad(loader);
+
+    log.info("Scene loaded: {}", route);
+}
     // ── Content-workspace navigation (Phase 1.2) ─────────────────────
 
     /**
@@ -189,23 +188,31 @@ public final class SceneManager {
     // ── Accessors ─────────────────────────────────────────────────────
 
     public Stage getPrimaryStage() { return primaryStage; }
-    public Route getCurrentRoute() { return history.getCurrent(); }
-    public boolean canGoBack()     { return history.canGoBack(); }
-    public boolean canGoForward()  { return history.canGoForward(); }
+   public Route getCurrentRoute() {
+    return NavigationService.getInstance().getCurrentRoute();
+}
+    public boolean canGoBack() {
+    return NavigationService.getInstance().canGoBack();
+}
+   public boolean canGoForward() {
+    return NavigationService.getInstance().canGoForward();
+}
 
     // ── Private helpers ───────────────────────────────────────────────
 
     private Scene buildScene(Parent root) {
-        Scene scene = new Scene(root,
-                primaryStage.getWidth() > 0 ? primaryStage.getWidth() : 1280,
-                primaryStage.getHeight() > 0 ? primaryStage.getHeight() : 800);
+        double width  = primaryStage.getWidth() > 0 ? primaryStage.getWidth() : 1280;
+double height = primaryStage.getHeight() > 0 ? primaryStage.getHeight() : 800;
+
+Scene scene = new Scene(root, width, height);
 
         // Apply stylesheets in order:
         //   theme variables -> base resets -> structural layout -> component styling
         applyStylesheet(scene, UIConstants.CSS_THEME);
-        applyStylesheet(scene, UIConstants.CSS_BASE);
-        applyStylesheet(scene, UIConstants.CSS_LAYOUT);
-        applyStylesheet(scene, UIConstants.CSS_COMPONENTS);
+applyStylesheet(scene, UIConstants.CSS_BASE);
+applyStylesheet(scene, UIConstants.CSS_LAYOUT);
+applyStylesheet(scene, UIConstants.CSS_COMPONENTS);
+applyStylesheet(scene, UIConstants.CSS_WINDOW_CONTROLS);
 
         return scene;
     }

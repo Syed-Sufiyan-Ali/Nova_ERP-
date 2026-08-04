@@ -38,19 +38,19 @@
 }
 
 .header-brand-name {
-    -fx-text-fill: -nova-text-primary;
+    -fx-text-fill: white ;
     -fx-font-size: -nova-font-size-md;
     -fx-font-weight: bold;
 }
 
 .header-brand-version {
-    -fx-text-fill: -nova-text-muted;
+    -fx-text-fill:  #B0BEC5;
     -fx-font-size: -nova-font-size-xs;
 }
 
 /* Collapse toggle button */
 .header-toggle {
-    -fx-background-color: transparent;
+    -fx-background-color: white;
     -fx-text-fill: -nova-text-secondary;
     -fx-font-size: 14px;
     -fx-cursor: hand;
@@ -80,32 +80,32 @@
 }
 
 .header-meta-label {
-    -fx-text-fill: -nova-text-muted;
+    -fx-text-fill: white;
     -fx-font-size: -nova-font-size-xs;
 }
 
 .header-meta-value {
-    -fx-text-fill: -nova-text-secondary;
+    -fx-text-fill: white;
     -fx-font-size: -nova-font-size-xs;
     -fx-font-weight: bold;
 }
 
 .header-time {
-    -fx-text-fill: -nova-text-primary;
+    -fx-text-fill: white;
     -fx-font-size: -nova-font-size-sm;
     -fx-font-weight: bold;
     -fx-padding: 0 8px;
 }
 
 .header-date {
-    -fx-text-fill: -nova-text-secondary;
-    -fx-font-size: -nova-font-size-xs;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
 }
 
 /* Icon buttons in header */
 .header-icon-btn {
     -fx-background-color: transparent;
-    -fx-text-fill: -nova-text-secondary;
+    -fx-text-fill: white;
     -fx-font-size: 14px;
     -fx-cursor: hand;
     -fx-padding: 6px 8px;
@@ -281,17 +281,18 @@
 }
 
 .statusbar-item {
+    -fx-text-fill: white;
     -fx-spacing: 4px;
     -fx-alignment: center-left;
 }
 
 .statusbar-label {
-    -fx-text-fill: -nova-text-muted;
+    -fx-text-fill: white;
     -fx-font-size: -nova-font-size-xs;
 }
 
 .statusbar-value {
-    -fx-text-fill: -nova-text-secondary;
+   \-fx-text-fill: white;
     -fx-font-size: -nova-font-size-xs;
     -fx-font-weight: bold;
 }
@@ -311,4 +312,40 @@
     -fx-pref-height: 14px;
     -fx-min-width: 1px;
     -fx-max-width: 1px;
+}
+/* ───────────────────────────────────────────────
+   Generic Layout Helpers (UI Phase 1)
+   ─────────────────────────────────────────────── */
+
+.vbox-layout,
+.hbox-layout {
+    -fx-spacing: -nova-space-md;
+    -fx-padding: -nova-space-md;
+}
+
+.layout-container {
+    -fx-padding: -nova-space-lg;
+    -fx-background-color: -nova-bg-primary;
+}
+
+.grid-layout {
+    -fx-hgap: -nova-space-md;
+    -fx-vgap: -nova-space-md;
+    -fx-padding: -nova-space-md;
+}
+
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.split-pane > .split-pane-divider {
+    -fx-background-color: -nova-border;
+    -fx-padding: 0 1 0 1;
+}
+.brand-logo {
+    -fx-padding: 0 0 0 15;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
 }

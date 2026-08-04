@@ -1,0 +1,25 @@
+/* icons.css */
+.icon {
+    -fx-fill: -fx-text-secondary;
+    -fx-icon-color: -fx-text-secondary; /* For libraries like Ikonli */
+}
+
+.icon-primary {
+    -fx-fill: -fx-primary-accent;
+    -fx-icon-color: -fx-primary-accent;
+}
+
+.icon-light {
+    -fx-fill: white;
+    -fx-icon-color: white;
+}
+
+.button:hover .icon {
+    -fx-fill: -fx-text-primary;
+    -fx-icon-color: -fx-text-primary;
+}
+
+.button-primary .icon {
+    -fx-fill: white;
+    -fx-icon-color: white;
+}

@@ -12,30 +12,73 @@
 
 .root {
 
+/* ============================================================
+   Legacy / Compatibility Aliases
+   Allows older page stylesheets to use short token names.
+   ============================================================ */
+
+/* Backgrounds */
+-bg-app: -nova-bg-base;
+-bg-card: -nova-bg-card;
+-bg-elevated: -nova-bg-elevated;
+-bg-hover: -nova-bg-hover;
+
+/* Accent */
+-accent: -nova-accent;
+-accent-muted: -nova-accent-subtle;
+
+/* Text */
+-text-primary: -nova-text-primary;
+-text-secondary: -nova-text-secondary;
+-text-muted: -nova-text-muted;
+-text-on-dark: white;
+
+/* Borders */
+-border-color: -nova-border;
+-border-color-strong: -nova-border-strong;
+
+/* Radius */
+-radius-sm: -nova-radius-sm;
+-radius-md: -nova-radius-md;
+
+/* Semantic */
+-success: -nova-success;
+-warning: -nova-warning;
+-danger: -nova-error;
+
+/* Muted Semantic Backgrounds */
+-success-muted: derive(-nova-success, 85%);
+-warning-muted: derive(-nova-warning, 85%);
+-danger-muted: derive(-nova-error, 85%);
+
+/* Shadows */
+-shadow-color-sm: rgba(0,0,0,0.18);
+-shadow-color-md: rgba(0,0,0,0.25);
+
     /* ── Background scale ─────────────────────────────────────────── */
-    -nova-bg-base:         #161B27;
+    -nova-bg-base: #F6F8FA;
     -nova-bg-primary:      #1C2233;
-    -nova-bg-secondary:    #202840;
-    -nova-bg-card:         #252E45;
-    -nova-bg-elevated:     #2C3650;
-    -nova-bg-hover:        #313D5C;
-    -nova-bg-active:       #1D3461;
+    -nova-bg-secondary:    #EDF3F6;
+   -nova-bg-card: #FFFFFF;
+    -nova-bg-elevated:     #FAFBFC;
+    -nova-bg-hover:        #E7F5F6;
+    -nova-bg-active:       #D5ECEE;
     -nova-bg-header:       #1A2035;
     -nova-bg-sidebar:      #1E2640;
     -nova-bg-statusbar:    #141929;
 
     /* ── Accent — Blue ───────────────────────────────────────────── */
-    -nova-accent:          #3B82F6;
+    -nova-accent: #087E8B;
     -nova-accent-hover:    #2563EB;
     -nova-accent-pressed:  #1D4ED8;
-    -nova-accent-subtle:   #1E3A5F;
-    -nova-accent-glow:     #3B82F640;
+    -nova-accent-subtle:   #DDF4F5;
+    -nova-accent-glow:     #087E8B40;
 
     /* ── Text ─────────────────────────────────────────────────────── */
-    -nova-text-primary:    #E4EBF5;
-    -nova-text-secondary:  #8B9EC0;
-    -nova-text-muted:      #546280;
-    -nova-text-accent:     #5B9BFF;
+    -nova-text-primary:  #1F2937;
+    -nova-text-secondary:  #6B7280;
+    -nova-text-muted:      #94A3B8;
+    -nova-text-accent:     #087E8B;
     -nova-text-inverse:    #0F1624;
     -nova-text-disabled:   #3D4D6A;
 
@@ -59,9 +102,9 @@
     -nova-info-bg:         #0C2233;
 
     /* ── Border ───────────────────────────────────────────────────── */
-    -nova-border:          #2A3550;
-    -nova-border-light:    #364060;
-    -nova-border-focus:    #3B82F6;
+    -nova-border:          #D6E3EE;
+    -nova-border-light:    #E5EDF4;
+    -nova-border-focus:    #087E8B;
     -nova-border-strong:   #4A5880;
 
     /* ── Spacing scale ────────────────────────────────────────────── */
@@ -101,6 +144,6 @@
 
     /* ── JavaFX root ──────────────────────────────────────────────── */
     -fx-background-color:  #1C2233;
-    -fx-font-family:       "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-family: "Open Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     -fx-font-size:         13px;
 }

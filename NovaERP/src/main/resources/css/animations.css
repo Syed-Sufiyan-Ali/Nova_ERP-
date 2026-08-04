@@ -1,0 +1,15 @@
+/* animations.css */
+.button, .table-row-cell, .list-cell, .sidebar-item {
+    -fx-transition-duration: 150ms;
+    -fx-transition-property: -fx-background-color, -fx-border-color;
+}
+
+.stat-widget {
+    -fx-transition-duration: 200ms;
+    -fx-transition-property: -fx-effect, -fx-translate-y;
+}
+
+.stat-widget:hover {
+    -fx-translate-y: -2px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 15, 0, 0, 8);
+}

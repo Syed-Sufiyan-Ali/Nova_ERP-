@@ -3,251 +3,186 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<!--
-    MainWindow.fxml — NovaERP Application Shell
-    Phase 1.2.5 — Professional UI Polish
+<BorderPane styleClass="shell-root"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.controllers.MainWindowController">
 
-    Layout:
-      TOP    → Header  (brand + breadcrumb + meta + actions)
-      LEFT   → Sidebar (nav items)
-      CENTER → Content area (inner screens load here)
-      BOTTOM → Status bar
-
-    Controller: app.controllers.MainWindowController
--->
-<BorderPane
-    xmlns="http://javafx.com/javafx/21"
-    xmlns:fx="http://javafx.com/fxml/1"
-    fx:controller="app.controllers.MainWindowController"
-    prefWidth="1280" prefHeight="800">
-
-    <!-- ══════════════════════════════════════════════════════════════
-         TOP: HEADER
-         ══════════════════════════════════════════════════════════════ -->
+    <!-- ═══════════════════════════════════════════════════════════════
+         TOP — Header bar
+         ═══════════════════════════════════════════════════════════════ -->
     <top>
-        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="0">
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="12">
+            <padding>
+                <Insets top="0" right="20" bottom="0" left="20"/>
+            </padding>
 
-            <!-- Brand section (same width as sidebar) -->
-            <HBox fx:id="headerBrand" styleClass="header-brand" spacing="10" alignment="CENTER_LEFT">
-                <!-- Collapse toggle -->
-                <Button styleClass="header-toggle"
-                        text="☰"
-                        onAction="#onToggleSidebar"
-                        focusTraversable="false"/>
-
-                <!-- Logo text -->
-                <VBox spacing="0" alignment="CENTER_LEFT">
-                    <Label text="NovaERP" styleClass="header-brand-name"/>
-                    <Label text="Manufacturing ERP" styleClass="header-brand-version"/>
-                </VBox>
+            <!-- Brand -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="NovaERP" styleClass="brand-logo"/>
+                <Separator orientation="VERTICAL"/>
+                <Label fx:id="headerPageTitle" styleClass="header-page-title" text="Dashboard"/>
             </HBox>
 
-            <!-- Breadcrumb / page title -->
-            <HBox alignment="CENTER_LEFT" spacing="8" HBox.hgrow="ALWAYS"
-                  style="-fx-padding: 0 0 0 20px;">
-                <Label text="›" styleClass="header-meta-label"/>
-                <Label fx:id="headerPageTitle" text="Dashboard" styleClass="header-page-title"/>
+            <!-- Flexible spacer -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Date and time -->
+            <Label fx:id="headerTimeLabel" styleClass="header-time"/>
+            <Separator orientation="VERTICAL"/>
+            <Label fx:id="headerDateLabel" styleClass="header-date"/>
+
+            <Separator orientation="VERTICAL"/>
+
+            <!-- Current user pill -->
+            <HBox styleClass="header-user-pill" alignment="CENTER" spacing="8">
+                <Label fx:id="headerUserLabel" styleClass="header-user"/>
             </HBox>
 
-            <!-- Right: date / time / actions / user -->
-            <HBox styleClass="header-meta" alignment="CENTER_RIGHT" spacing="8">
-
-                <!-- Date -->
-                <VBox alignment="CENTER_RIGHT" spacing="0">
-                    <Label fx:id="headerTimeLabel" text="00:00:00" styleClass="header-time"/>
-                    <Label fx:id="headerDateLabel" text="Mon, Jan 01 2025" styleClass="header-date"/>
-                </VBox>
-
-                <!-- Vertical divider -->
-                <Region styleClass="header-divider"/>
-
-                <!-- Icon buttons -->
-                <Button styleClass="header-icon-btn" text="🔔"
-                        focusTraversable="false"
-                        fx:id="notificationsBtn"/>
-                <Button styleClass="header-icon-btn" text="⚙"
-                        focusTraversable="false"
-                        fx:id="globalSettingsBtn"/>
-
-                <!-- Vertical divider -->
-                <Region styleClass="header-divider"/>
-
-                <!-- User pill -->
-                <HBox styleClass="header-user-pill" spacing="6" alignment="CENTER">
-                    <StackPane styleClass="header-user-avatar">
-                        <Label text="A" styleClass="header-user-initials"/>
-                    </StackPane>
-                    <Label fx:id="headerUserLabel" text="Administrator" styleClass="header-user-name"/>
-                    <Label text="▾" styleClass="text-muted text-xs"/>
-                </HBox>
-
-            </HBox>
-
-            <HBox.margin>
-                <Insets right="4.0"/>
-            </HBox.margin>
+            <!-- Window controls -->
+            <fx:include source="components/WindowControls.fxml"/>
 
         </HBox>
     </top>
 
-    <!-- ══════════════════════════════════════════════════════════════
-         LEFT: SIDEBAR
-         ══════════════════════════════════════════════════════════════ -->
+    <!-- ═══════════════════════════════════════════════════════════════
+         LEFT — Collapsible sidebar
+         ═══════════════════════════════════════════════════════════════ -->
     <left>
-        <VBox fx:id="sidebar" styleClass="sidebar" spacing="0">
+        <VBox fx:id="sidebar" styleClass="sidebar">
 
-            <!-- Top padding -->
-            <Region prefHeight="8"/>
+            <Label fx:id="sidebarSectionLabel" styleClass="sidebar-section-label" text="MAIN MENU">
+                <VBox.margin>
+                    <Insets top="20" right="12" bottom="8" left="20"/>
+                </VBox.margin>
+            </Label>
 
-            <!-- MAIN MENU section -->
-            <Label fx:id="sidebarSectionLabel" text="MAIN MENU"
-                   styleClass="sidebar-section-label"/>
+            <VBox fx:id="sidebarNavSection" styleClass="nav-section" spacing="2">
+                <padding>
+                    <Insets top="0" right="8" bottom="8" left="8"/>
+                </padding>
 
-            <!-- Nav items -->
-            <Button fx:id="navDashboard"
-                    text="⬡  Dashboard"
-                    styleClass="nav-item"
-                    onAction="#onDashboardClick"
-                    focusTraversable="false"
-                    maxWidth="Infinity"/>
+                <Button fx:id="navDashboard"
+                        styleClass="nav-item"
+                        text="Dashboard"
+                        maxWidth="Infinity"
+                        onAction="#onDashboardClick"/>
 
-            <Button fx:id="navInventory"
-                    text="◫  Inventory"
-                    styleClass="nav-item"
-                    onAction="#onInventoryClick"
-                    focusTraversable="false"
-                    maxWidth="Infinity"/>
+                <Button fx:id="navInventory"
+                        styleClass="nav-item"
+                        text="Inventory"
+                        maxWidth="Infinity"
+                        onAction="#onInventoryClick"/>
 
-            <Button fx:id="navSales"
-                    text="◈  Sales"
-                    styleClass="nav-item"
-                    onAction="#onSalesClick"
-                    focusTraversable="false"
-                    maxWidth="Infinity"/>
+                <Button fx:id="navSales"
+                        styleClass="nav-item"
+                        text="Sales"
+                        maxWidth="Infinity"
+                        onAction="#onSalesClick"/>
 
-            <Button fx:id="navPurchases"
-                    text="◉  Purchases"
-                    styleClass="nav-item"
-                    onAction="#onPurchasesClick"
-                    focusTraversable="false"
-                    maxWidth="Infinity"/>
+                <Button fx:id="navPurchases"
+                        styleClass="nav-item"
+                        text="Purchases"
+                        maxWidth="Infinity"
+                        onAction="#onPurchasesClick"/>
 
-            <Button fx:id="navProduction"
-                    text="◎  Production"
-                    styleClass="nav-item"
-                    onAction="#onProductionClick"
-                    focusTraversable="false"
-                    maxWidth="Infinity"/>
+                <Button fx:id="navProduction"
+                        styleClass="nav-item"
+                        text="Production"
+                        maxWidth="Infinity"
+                        onAction="#onProductionClick"/>
 
-            <Region prefHeight="4"/>
-            <Label text="MANAGEMENT" styleClass="sidebar-section-label"
-                   fx:id="managementSectionLabel"/>
+                <Button fx:id="navHr"
+                        styleClass="nav-item"
+                        text="Human Resources"
+                        maxWidth="Infinity"
+                        onAction="#onHrClick"/>
 
-            <Button fx:id="navHr"
-                    text="◑  HR"
-                    styleClass="nav-item"
-                    onAction="#onHrClick"
-                    focusTraversable="false"
-                    maxWidth="Infinity"/>
+                <Button fx:id="navFinance"
+                        styleClass="nav-item"
+                        text="Finance"
+                        maxWidth="Infinity"
+                        onAction="#onFinanceClick"/>
 
-            <Button fx:id="navFinance"
-                    text="◐  Finance"
-                    styleClass="nav-item"
-                    onAction="#onFinanceClick"
-                    focusTraversable="false"
-                    maxWidth="Infinity"/>
+                <Button fx:id="navReports"
+                        styleClass="nav-item"
+                        text="Reports"
+                        maxWidth="Infinity"
+                        onAction="#onReportsClick"/>
 
-            <Button fx:id="navReports"
-                    text="◧  Reports"
-                    styleClass="nav-item"
-                    onAction="#onReportsClick"
-                    focusTraversable="false"
-                    maxWidth="Infinity"/>
+            </VBox>
 
-            <!-- Push settings to bottom -->
+            <!-- Spacer pushes Settings to the bottom -->
             <Region VBox.vgrow="ALWAYS"/>
 
-            <!-- Bottom section -->
-            <VBox styleClass="sidebar-bottom-section" spacing="0">
+            <Separator>
+                <VBox.margin>
+                    <Insets top="0" right="8" bottom="4" left="8"/>
+                </VBox.margin>
+            </Separator>
+
+            <VBox styleClass="nav-section" spacing="2">
+                <padding>
+                    <Insets top="0" right="8" bottom="12" left="8"/>
+                </padding>
+
                 <Button fx:id="navSettings"
-                        text="◌  Settings"
                         styleClass="nav-item"
-                        onAction="#onSettingsClick"
-                        focusTraversable="false"
-                        maxWidth="Infinity"/>
+                        text="Settings"
+                        maxWidth="Infinity"
+                        onAction="#onSettingsClick"/>
+
             </VBox>
 
         </VBox>
     </left>
 
-    <!-- ══════════════════════════════════════════════════════════════
-         CENTER: CONTENT AREA
-         ══════════════════════════════════════════════════════════════ -->
+    <!-- ═══════════════════════════════════════════════════════════════
+         CENTER — Content workspace
+         ═══════════════════════════════════════════════════════════════ -->
     <center>
         <StackPane fx:id="contentArea" styleClass="content-area"/>
     </center>
 
-    <!-- ══════════════════════════════════════════════════════════════
-         BOTTOM: STATUS BAR
-         ══════════════════════════════════════════════════════════════ -->
+    <!-- ═══════════════════════════════════════════════════════════════
+         BOTTOM — Status bar
+         ═══════════════════════════════════════════════════════════════ -->
     <bottom>
-        <HBox styleClass="statusbar" alignment="CENTER_LEFT" spacing="0">
+        <HBox styleClass="statusbar" alignment="CENTER_LEFT" spacing="10">
+            <padding>
+                <Insets top="0" right="16" bottom="0" left="16"/>
+            </padding>
 
-            <!-- DB status -->
-            <HBox styleClass="statusbar-item" spacing="4" alignment="CENTER">
-                <Label fx:id="statusDbIndicator" text="●" styleClass="statusbar-indicator statusbar-indicator--online"/>
-                <Label text="Database:" styleClass="statusbar-label"/>
-                <Label fx:id="statusDbLabel" text="Connected" styleClass="statusbar-value"/>
-            </HBox>
+            <Label fx:id="statusDbIndicator" styleClass="statusbar-item, status-indicator"/>
+            <Label fx:id="statusDbLabel"     styleClass="statusbar-item"/>
 
-            <Region styleClass="statusbar-divider" style="-fx-margin: 0 8px;"/>
+            <Separator orientation="VERTICAL"/>
 
-            <!-- Environment -->
-            <HBox styleClass="statusbar-item" spacing="4" alignment="CENTER"
-                  style="-fx-padding: 0 0 0 8px;">
-                <Label text="Env:" styleClass="statusbar-label"/>
-                <Label fx:id="statusEnvLabel" text="DEV" styleClass="statusbar-value text-warning"/>
-            </HBox>
+            <Label fx:id="statusEnvLabel"    styleClass="statusbar-item"/>
 
-            <Region styleClass="statusbar-divider" style="-fx-margin: 0 8px;"/>
+            <Separator orientation="VERTICAL"/>
 
-            <!-- User -->
-            <HBox styleClass="statusbar-item" spacing="4" alignment="CENTER"
-                  style="-fx-padding: 0 0 0 8px;">
-                <Label text="User:" styleClass="statusbar-label"/>
-                <Label fx:id="statusUserLabel" text="Administrator" styleClass="statusbar-value"/>
-            </HBox>
+            <Label fx:id="statusUserLabel"   styleClass="statusbar-item"/>
 
-            <!-- Spacer -->
+            <Separator orientation="VERTICAL"/>
+
+            <Label fx:id="statusJavaLabel"   styleClass="statusbar-item"/>
+
+            <!-- Flexible spacer -->
             <Region HBox.hgrow="ALWAYS"/>
 
-            <!-- Java version -->
-            <HBox styleClass="statusbar-item" spacing="4" alignment="CENTER">
-                <Label fx:id="statusJavaLabel" text="Java 21" styleClass="statusbar-value"/>
-            </HBox>
+            <Label fx:id="statusMemoryLabel" styleClass="statusbar-item"/>
 
-            <Region styleClass="statusbar-divider" style="-fx-margin: 0 8px;"/>
+            <Separator orientation="VERTICAL"/>
 
-            <!-- Memory -->
-            <HBox styleClass="statusbar-item" spacing="4" alignment="CENTER"
-                  style="-fx-padding: 0 8px;">
-                <Label text="Mem:" styleClass="statusbar-label"/>
-                <Label fx:id="statusMemoryLabel" text="— MB" styleClass="statusbar-value"/>
-            </HBox>
-
-            <Region styleClass="statusbar-divider"/>
-
-            <!-- Status bar clock -->
-            <HBox styleClass="statusbar-item" spacing="4" alignment="CENTER"
-                  style="-fx-padding: 0 0 0 8px;">
-                <Label fx:id="statusTimeLabel" text="00:00" styleClass="statusbar-value"/>
-            </HBox>
+            <Label fx:id="statusTimeLabel"   styleClass="statusbar-item"/>
 
         </HBox>
     </bottom>

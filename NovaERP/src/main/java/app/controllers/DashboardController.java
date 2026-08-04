@@ -1,111 +1,205 @@
 package app.controllers;
 
-import app.constants.AppConstants;
-import app.config.AppConfig;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+
+import app.config.AppConfig;
+import app.constants.AppConstants;
+
+import app.config.AppConfig;
+import app.constants.AppConstants;
 
 /**
- * DashboardController
+ * DashboardController — Phase 1.4
  *
- * Controls the main dashboard screen.
- *
- * Phase 1.2.5: populates KPI cards with dummy values.
- * No database reads — data is hardcoded for visual verification only.
- * Future milestones wire real service calls here.
+ * Populates the dashboard with greeting, KPI values, recent activity, and
+ * system status. All data is dummy/in-process — no database, no services.
  */
 public class DashboardController extends BaseController {
 
-    // ── KPI value labels ──────────────────────────────────────────────
-    @FXML private Label kpiSalesValue;
-    @FXML private Label kpiSalesDelta;
-    @FXML private Label kpiRevenueValue;
-    @FXML private Label kpiRevenueDelta;
-    @FXML private Label kpiInventoryValue;
-    @FXML private Label kpiInventoryDelta;
-    @FXML private Label kpiLowStockValue;
-    @FXML private Label kpiOrdersValue;
-    @FXML private Label kpiOrdersDelta;
-    @FXML private Label kpiProductionValue;
-    @FXML private Label kpiEmployeesValue;
+    // ── Welcome header ─────────────────────────────────────────────────
+    @FXML private Label welcomeGreeting;
+    @FXML private Label welcomeSubtitle;
+    @FXML private Label welcomeDate;
+    // ── KPI cards ──────────────────────────────────────────────────────
+    @FXML private Label kpiTotalProducts;
+    @FXML private Label kpiTotalProductsTrend;
+    @FXML private Label kpiLowStock;
+    @FXML private Label kpiLowStockTrend;
+    @FXML private Label kpiSalesToday;
+    @FXML private Label kpiSalesTodayTrend;
+    @FXML private Label kpiMonthlyRevenue;
+    @FXML private Label kpiMonthlyRevenueTrend;
+    @FXML private Label kpiEmployees;
+    @FXML private Label kpiEmployeesTrend;
+    @FXML private Label kpiPendingOrders;
+    @FXML private Label kpiPendingOrdersTrend;
 
-    // ── System status labels ──────────────────────────────────────────
-    @FXML private Label statusDbValue;
-    @FXML private Label statusEnvValue;
-    @FXML private Label statusJavaValue;
-    @FXML private Label statusMemValue;
-    @FXML private Label statusAppVersion;
+    // ── Panels ─────────────────────────────────────────────────────────
+    @FXML private Label   activityBadge;
+    @FXML private VBox    activityList;
+    @FXML private VBox    systemStatusList;
 
-    // ── Version footer ────────────────────────────────────────────────
-    @FXML private Label appVersionLabel;
+    // ── Formatters ─────────────────────────────────────────────────────
+    private static final DateTimeFormatter DATE_LONG =
+            DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy");
+
+    // ── Lifecycle ──────────────────────────────────────────────────────
 
     @FXML
-    public void initialize() {
-        populateKpiCards();
-        populateSystemStatus();
-
-        if (appVersionLabel != null) {
-            appVersionLabel.setText("v" + AppConstants.APP_VERSION);
-        }
+    private void initialize() {
+        initWelcomeHeader();
+        initKpiCards();
+        initActivityList();
+        initSystemStatus();
     }
 
     @Override
     public void onLoad() {
-        log.debug("Dashboard loaded.");
-        // Future: refresh KPI data from services here
+        initWelcomeHeader();
     }
 
-    // ── Private helpers ───────────────────────────────────────────────
+    // ── Welcome header ─────────────────────────────────────────────────
 
-    /** Populates KPI cards with dummy data. Replace with service calls in future milestones. */
-    private void populateKpiCards() {
-        set(kpiSalesValue,      "143");
-        set(kpiSalesDelta,      "▲ 12% vs yesterday");
-        setClass(kpiSalesDelta, "kpi-delta--up");
-
-        set(kpiRevenueValue,    "₨ 2.4M");
-        set(kpiRevenueDelta,    "▲ 8.3% this month");
-        setClass(kpiRevenueDelta, "kpi-delta--up");
-
-        set(kpiInventoryValue,  "₨ 8.1M");
-        set(kpiInventoryDelta,  "▼ 2.1% vs last week");
-        setClass(kpiInventoryDelta, "kpi-delta--down");
-
-        set(kpiLowStockValue,   "7");
-        set(kpiOrdersValue,     "38");
-        set(kpiOrdersDelta,     "▲ 5 new today");
-        setClass(kpiOrdersDelta, "kpi-delta--up");
-
-        set(kpiProductionValue, "12");
-        set(kpiEmployeesValue,  "64");
+    private void initWelcomeHeader() {
+        int hour = LocalDateTime.now().getHour();
+        String greeting = hour < 12 ? "Good Morning" : hour < 17 ? "Good Afternoon" : "Good Evening";
+       welcomeGreeting.setText(greeting + ", Administrator");
+        welcomeDate.setText(LocalDate.now().format(DATE_LONG));
     }
 
-    /** Populates system status section with live JVM and config values. */
-    private void populateSystemStatus() {
-        set(statusDbValue,   "Connected  ●");
-        set(statusJavaValue, "Java " + System.getProperty("java.version"));
+    // ── KPI cards ──────────────────────────────────────────────────────
 
-        try {
-            set(statusEnvValue, AppConfig.getInstance().getEnvironment().toUpperCase());
-        } catch (Exception e) {
-            set(statusEnvValue, "UNKNOWN");
+    private void initKpiCards() {
+      kpiTotalProducts.setText("—");
+kpiLowStock.setText("—");
+kpiSalesToday.setText("—");
+kpiMonthlyRevenue.setText("—");
+kpiEmployees.setText("—");
+kpiPendingOrders.setText("—");
+kpiTotalProductsTrend.setText("Inventory module pending");
+kpiLowStockTrend.setText("Inventory module pending");
+kpiSalesTodayTrend.setText("Sales module pending");
+kpiMonthlyRevenueTrend.setText("Finance module pending");
+kpiEmployeesTrend.setText("HR module pending");
+kpiPendingOrdersTrend.setText("Sales module pending");
+    }
+
+    // ── Recent activity ────────────────────────────────────────────────
+
+    private record ActivityItem(String dotColor, String title, String module, String time) {}
+
+   private static final List<ActivityItem> ACTIVITY_DATA = List.of(
+
+new ActivityItem("green",
+"NovaERP started successfully",
+"System",
+"Now"),
+
+new ActivityItem("blue",
+"Database connection established",
+"Database",
+"Now"),
+
+new ActivityItem("green",
+"Hibernate initialized",
+"ORM",
+"Now"),
+
+new ActivityItem("orange",
+"Dashboard loaded",
+"UI",
+"Now"),
+
+new ActivityItem("gray",
+"Waiting for business modules",
+"Core",
+"Now")
+
+);
+
+    private void initActivityList() {
+        activityBadge.setText(String.valueOf(ACTIVITY_DATA.size()));
+        activityList.getChildren().clear();
+
+        for (ActivityItem item : ACTIVITY_DATA) {
+            HBox row = new HBox(14);
+            row.getStyleClass().add("activity-row");
+            row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+
+            StackPane dot = new StackPane();
+            dot.getStyleClass().addAll("activity-dot", "activity-dot--" + item.dotColor());
+
+            VBox info = new VBox(2);
+            HBox.setHgrow(info, javafx.scene.layout.Priority.ALWAYS);
+            Label title = new Label(item.title());
+            title.getStyleClass().add("activity-title");
+            Label module = new Label(item.module());
+            module.getStyleClass().add("activity-module");
+            info.getChildren().addAll(title, module);
+
+            Label time = new Label(item.time());
+            time.getStyleClass().add("activity-time");
+
+            row.getChildren().addAll(dot, info, time);
+            activityList.getChildren().add(row);
         }
+    }
 
+    // ── System status ──────────────────────────────────────────────────
+
+    private record StatusItem(String indicator, String label, String value) {}
+
+    private List<StatusItem> buildStatusItems() {
         Runtime rt = Runtime.getRuntime();
-        long usedMb  = (rt.totalMemory() - rt.freeMemory()) / (1024 * 1024);
-        long totalMb = rt.totalMemory() / (1024 * 1024);
-        set(statusMemValue, usedMb + " / " + totalMb + " MB");
+        long usedMb = (rt.totalMemory() - rt.freeMemory()) / (1024 * 1024);
+        long maxMb  = rt.maxMemory() / (1024 * 1024);
 
-        set(statusAppVersion, AppConstants.APP_NAME + " v" + AppConstants.APP_VERSION);
+        return List.of(
+            new StatusItem("ok",      "Database",    "Connected"),
+            new StatusItem("ok",      "Hibernate",   "SessionFactory Active"),
+            new StatusItem("ok",      "Application", "Running"),
+            new StatusItem("ok",      "Memory",      usedMb + " MB / " + maxMb + " MB"),
+            new StatusItem("ok",      "Java",        System.getProperty("java.version")),
+            new StatusItem(
+    "warning",
+    "Environment",
+    "Development"
+)
+        );
     }
 
-    private void set(Label label, String text) {
-        if (label != null) label.setText(text);
-    }
+    private void initSystemStatus() {
+        systemStatusList.getChildren().clear();
 
-    private void setClass(Label label, String styleClass) {
-        if (label == null) return;
-        label.getStyleClass().removeIf(c -> c.startsWith("kpi-delta--"));
-        label.getStyleClass().add(styleClass);
+        for (StatusItem item : buildStatusItems()) {
+            HBox row = new HBox(12);
+            row.getStyleClass().add("status-row");
+            row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+
+            StackPane indicator = new StackPane();
+            indicator.getStyleClass().addAll("status-indicator",
+                    "status-indicator--" + item.indicator());
+
+            Label labelNode = new Label(item.label());
+            labelNode.getStyleClass().add("status-label");
+            HBox.setHgrow(labelNode, javafx.scene.layout.Priority.ALWAYS);
+
+            Label valueNode = new Label(item.value());
+            valueNode.getStyleClass().add("status-value");
+
+            row.getChildren().addAll(indicator, labelNode, valueNode);
+            systemStatusList.getChildren().add(row);
+        }
     }
 }

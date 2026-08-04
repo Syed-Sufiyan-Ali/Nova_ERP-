@@ -6,6 +6,8 @@ import org.slf4j.LoggerFactory;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Optional;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * NavigationHistory
@@ -18,7 +20,7 @@ import java.util.Optional;
 final class NavigationHistory {
 
     private static final Logger log = LoggerFactory.getLogger(NavigationHistory.class);
-    private static final int MAX_HISTORY = 50;
+    public static final int MAX_HISTORY = 50;
 
     private final Deque<Route> backStack    = new ArrayDeque<>();
     private final Deque<Route> forwardStack = new ArrayDeque<>();
@@ -75,4 +77,27 @@ final class NavigationHistory {
         forwardStack.clear();
         current = null;
     }
+
+public int backStackSize() {
+    return backStack.size();
+}
+
+public int forwardStackSize() {
+    return forwardStack.size();
+}
+
+public List<Route> backStackSnapshot() {
+    return Collections.unmodifiableList(backStack.stream().toList());
+}
+Optional<Route> peekBack() {
+    return backStack.isEmpty()
+            ? Optional.empty()
+            : Optional.of(backStack.peek());
+}
+
+Optional<Route> peekForward() {
+    return forwardStack.isEmpty()
+            ? Optional.empty()
+            : Optional.of(forwardStack.peek());
+}
 }

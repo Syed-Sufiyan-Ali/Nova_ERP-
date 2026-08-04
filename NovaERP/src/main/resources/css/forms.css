@@ -1,0 +1,39 @@
+/* forms.css */
+.text-field, .text-area, .combo-box, .date-picker {
+    -fx-background-color: -fx-card-color;
+    -fx-border-color: -fx-border-color-custom;
+    -fx-border-radius: -fx-input-radius;
+    -fx-background-radius: -fx-input-radius;
+    -fx-padding: 6px 10px;
+    -fx-prompt-text-fill: -fx-text-secondary;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: -fx-primary-accent;
+    -fx-background-color: #F8FAFC;
+}
+
+.combo-box .list-cell {
+    -fx-padding: 6px 10px;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: -fx-card-color;
+    -fx-border-color: -fx-border-color-custom;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);
+}
+
+.check-box .box {
+    -fx-background-color: -fx-card-color;
+    -fx-border-color: -fx-border-color-custom;
+    -fx-border-radius: 3px;
+}
+
+.check-box:selected .box {
+    -fx-background-color: -fx-primary-accent;
+    -fx-border-color: -fx-primary-accent;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}

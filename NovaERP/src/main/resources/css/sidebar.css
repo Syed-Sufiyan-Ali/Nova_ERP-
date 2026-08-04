@@ -1,0 +1,41 @@
+/* sidebar.css */
+.sidebar {
+    -fx-background-color: -fx-primary-dark;
+    -fx-padding: -fx-spacing-md 0;
+}
+
+.sidebar-item {
+    -fx-padding: 10px 20px;
+    -fx-background-color: transparent;
+    -fx-text-fill: #A0B2C0;
+    -fx-alignment: center-left;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.sidebar-item .icon {
+    -fx-fill: #A0B2C0;
+    -fx-icon-color: #A0B2C0;
+}
+
+.sidebar-item:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-text-fill: white;
+}
+
+.sidebar-item:hover .icon {
+    -fx-fill: white;
+    -fx-icon-color: white;
+}
+
+.sidebar-item-selected {
+    -fx-background-color: rgba(8, 126, 139, 0.2); /* Teal accent low opacity */
+    -fx-border-color: transparent transparent transparent -fx-primary-accent;
+    -fx-border-width: 0 0 0 4px;
+    -fx-text-fill: white;
+}
+
+.sidebar-item-selected .icon {
+    -fx-fill: -fx-primary-accent;
+    -fx-icon-color: -fx-primary-accent;
+}

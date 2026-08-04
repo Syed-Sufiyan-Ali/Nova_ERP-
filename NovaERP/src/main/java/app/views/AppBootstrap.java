@@ -12,6 +12,7 @@ import app.navigation.SceneManager;
 import javafx.stage.Stage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import app.navigation.NavigationService;
 
 import java.util.Properties;
 
@@ -70,19 +71,24 @@ public final class AppBootstrap {
         // Step 5: Hibernate
         log.info("[4/6] Initializing Hibernate...");
         HibernateConfig.initialize();
+         
 
-        // Step 6: JavaFX window infrastructure
-        log.info("[5/6] Initializing window infrastructure...");
-        WindowManager.initialize(primaryStage);
-        SceneManager.initialize(primaryStage);
+        
+            // Step 6: JavaFX window infrastructure
+log.info("[5/6] Initializing window infrastructure...");
+WindowManager.initialize(primaryStage);
+SceneManager.initialize(primaryStage);
+
+// Phase 1.3A
+NavigationService.initialize();
 
         // Step 7: Register shutdown hook
         registerShutdownHook();
 
-        // Step 8: Load initial scene and show window
-        log.info("[6/6] Loading initial scene...");
-        SceneManager.getInstance().navigateTo(app.navigation.Route.MAIN_WINDOW);
-        WindowManager.getInstance().show();
+// Step 8: Load initial scene and show window
+log.info("[6/6] Loading initial scene...");
+NavigationService.getInstance().navigateTo(app.navigation.Route.MAIN_WINDOW);
+WindowManager.getInstance().show();
 
         log.info("═══════════════════════════════════════════════");
         log.info("  {} started successfully.", AppConstants.APP_NAME);

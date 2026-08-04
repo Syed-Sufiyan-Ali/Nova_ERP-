@@ -1,104 +1,195 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<!--
-    Dashboard.fxml
-    Main dashboard screen — Milestone 1.1 shell only.
-    KPI cards, charts, and quick-action panels added in future milestones.
-
-    Controller: app.controllers.DashboardController
--->
-<VBox
+<ScrollPane 
+    fx:id="dashboardScroll" 
+    styleClass="dashboard-scroll" 
+    fitToWidth="true"    
+    hbarPolicy="NEVER"
+    vbarPolicy="AS_NEEDED"
     xmlns="http://javafx.com/javafx/21"
     xmlns:fx="http://javafx.com/fxml/1"
-    fx:controller="app.controllers.DashboardController"
-    styleClass="dashboard-root"
-    spacing="24">
+    fx:controller="app.controllers.DashboardController">
+    <VBox styleClass="dashboard-content" fx:id="dashboardContent">
+        <!-- ══════════════════════════════════════════
+             WELCOME HEADER
+             ══════════════════════════════════════════ -->
+        <HBox styleClass="welcome-header" alignment="CENTER_LEFT">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label fx:id="welcomeGreeting" styleClass="welcome-greeting" text="Good Morning"/>
+                <Label fx:id="welcomeSubtitle" styleClass="welcome-subtitle"
+                       text="Here is what is happening with your business today."/>
+            </VBox>
+            <VBox alignment="CENTER_RIGHT" spacing="2">
+                <Label fx:id="welcomeDate" styleClass="welcome-date"/>
+            </VBox>
+        </HBox>
 
-    <!-- ── Page header ───────────────────────────────────────────── -->
-    <VBox styleClass="dashboard-header" spacing="4">
-        <Label text="Dashboard" styleClass="dashboard-title"/>
-        <Label text="Welcome to NovaERP. Modules will appear here as they are activated."
-               styleClass="dashboard-subtitle"/>
+        <!-- ══════════════════════════════════════════
+             KPI CARDS
+             ══════════════════════════════════════════ -->
+        <VBox spacing="12">
+            <HBox styleClass="section-header" alignment="CENTER_LEFT">
+                <Label text="KEY PERFORMANCE INDICATORS" styleClass="section-title"/>
+            </HBox>
+
+            <GridPane styleClass="kpi-grid" hgap="16" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="16.66"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="16.66"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="16.66"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="16.66"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="16.66"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="16.66"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints vgrow="SOMETIMES"/>
+                </rowConstraints>
+
+                <!-- Total Products -->
+                <VBox styleClass="kpi-card" spacing="12" GridPane.columnIndex="0">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <StackPane styleClass="kpi-icon-box kpi-icon-box--blue">
+                            <Label text="&#128230;" styleClass="kpi-icon kpi-icon--blue"/>
+                        </StackPane>
+                        <Label text="Total Products" styleClass="kpi-title"/>
+                    </HBox>
+                    <Label fx:id="kpiTotalProducts" text="1,284" styleClass="kpi-value"/>
+                    <Label fx:id="kpiTotalProductsTrend" text="▲ 3.2% vs last month"
+                           styleClass="kpi-trend kpi-trend--up"/>
+                </VBox>
+
+                <!-- Low Stock -->
+                <VBox styleClass="kpi-card" spacing="12" GridPane.columnIndex="1">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <StackPane styleClass="kpi-icon-box kpi-icon-box--red">
+                            <Label text="&#9888;" styleClass="kpi-icon kpi-icon--red"/>
+                        </StackPane>
+                        <Label text="Low Stock" styleClass="kpi-title"/>
+                    </HBox>
+                    <Label fx:id="kpiLowStock" text="23" styleClass="kpi-value"/>
+                    <Label fx:id="kpiLowStockTrend" text="▲ 5 items added"
+                           styleClass="kpi-trend kpi-trend--down"/>
+                </VBox>
+
+                <!-- Sales Today -->
+                <VBox styleClass="kpi-card" spacing="12" GridPane.columnIndex="2">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <StackPane styleClass="kpi-icon-box kpi-icon-box--green">
+                            <Label text="&#128176;" styleClass="kpi-icon kpi-icon--green"/>
+                        </StackPane>
+                        <Label text="Sales Today" styleClass="kpi-title"/>
+                    </HBox>
+                    <Label fx:id="kpiSalesToday" text="
+                    18,450" styleClass="kpi-value"/>
+                    <Label fx:id="kpiSalesTodayTrend" text="▲ 12.1% vs yesterday"
+                           styleClass="kpi-trend kpi-trend--up"/>
+                </VBox>
+
+                <!-- Monthly Revenue -->
+                <VBox styleClass="kpi-card" spacing="12" GridPane.columnIndex="3">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <StackPane styleClass="kpi-icon-box kpi-icon-box--blue">
+                            <Label text="&#128200;" styleClass="kpi-icon kpi-icon--blue"/>
+                        </StackPane>
+                        <Label text="Monthly Revenue" styleClass="kpi-title"/>
+                    </HBox>
+                    <Label fx:id="kpiMonthlyRevenue" text="312,890" styleClass="kpi-value"/>
+                    <Label fx:id="kpiMonthlyRevenueTrend" text="▲ 8.4% vs last month"
+                           styleClass="kpi-trend kpi-trend--up"/>
+                </VBox>
+
+                <!-- Active Employees -->
+                <VBox styleClass="kpi-card" spacing="12" GridPane.columnIndex="4">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <StackPane styleClass="kpi-icon-box kpi-icon-box--green">
+                            <Label text="&#128101;" styleClass="kpi-icon kpi-icon--green"/>
+                        </StackPane>
+                        <Label text="Employees" styleClass="kpi-title"/>
+                    </HBox>
+                    <Label fx:id="kpiEmployees" text="148" styleClass="kpi-value"/>
+                    <Label fx:id="kpiEmployeesTrend" text="&#8212; No change"
+                           styleClass="kpi-trend kpi-trend--flat"/>
+                </VBox>
+
+                <!-- Pending Orders -->
+                <VBox styleClass="kpi-card" spacing="12" GridPane.columnIndex="5">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <StackPane styleClass="kpi-icon-box kpi-icon-box--orange">
+                            <Label text="&#128203;" styleClass="kpi-icon kpi-icon--orange"/>
+                        </StackPane>
+                        <Label text="Pending Orders" styleClass="kpi-title"/>
+                    </HBox>
+                    <Label fx:id="kpiPendingOrders" text="37" styleClass="kpi-value"/>
+                    <Label fx:id="kpiPendingOrdersTrend" text="▼ 4 orders fulfilled"
+                           styleClass="kpi-trend kpi-trend--down"/>
+                </VBox>
+
+            </GridPane>
+        </VBox>
+
+        <!-- ══════════════════════════════════════════
+             LOWER: ACTIVITY + STATUS + QUICK ACTIONS
+             ══════════════════════════════════════════ -->
+        <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+            <!-- Recent Activity (left, wider) -->
+            <VBox styleClass="panel-card" HBox.hgrow="ALWAYS" spacing="0">
+                <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Recent Activity" styleClass="panel-title" HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="activityBadge" text="10" styleClass="panel-badge"/>
+                </HBox>
+                <VBox fx:id="activityList" styleClass="panel-body" spacing="0"/>
+            </VBox>
+
+            <!-- Right column: System Status + Quick Actions -->
+            <VBox spacing="16" prefWidth="310" minWidth="280">
+
+                <!-- System Status -->
+                <VBox styleClass="panel-card" spacing="0">
+                    <HBox styleClass="panel-header" alignment="CENTER_LEFT">
+                        <Label text="System Status" styleClass="panel-title"/>
+                    </HBox>
+                    <VBox fx:id="systemStatusList" styleClass="panel-body" spacing="0"/>
+                </VBox>
+
+                <!-- Quick Actions -->
+                <VBox styleClass="panel-card" spacing="0">
+                    <HBox styleClass="panel-header" alignment="CENTER_LEFT">
+                        <Label text="Quick Actions" styleClass="panel-title"/>
+                    </HBox>
+                    <FlowPane styleClass="quick-actions-wrap" hgap="10" vgap="10">
+                        <padding>
+                            <Insets top="16" right="20" bottom="16" left="20"/>
+                        </padding>
+                        <Button text="New Product"  styleClass="quick-action-btn"/>
+                        <Button text="New Sale"     styleClass="quick-action-btn"/>
+                        <Button text="Purchase"     styleClass="quick-action-btn"/>
+                        <Button text="Customer"     styleClass="quick-action-btn"/>
+                        <Button text="Supplier"     styleClass="quick-action-btn"/>
+                        <Button text="Employee"     styleClass="quick-action-btn"/>
+                        <Button text="Reports"      styleClass="quick-action-btn"/>
+                        <Button text="Settings"     styleClass="quick-action-btn"/>
+                    </FlowPane>
+                </VBox>
+
+            </VBox>
+
+        </HBox>
+
     </VBox>
 
-    <!-- ── KPI card row (placeholder) ────────────────────────────── -->
-    <HBox spacing="16">
-
-        <!-- Card 1 -->
-        <VBox styleClass="kpi-card" spacing="8" alignment="CENTER_LEFT">
-            <HBox spacing="12" alignment="CENTER_LEFT">
-                <VBox styleClass="kpi-accent-bar"/>
-                <VBox spacing="2">
-                    <Label text="TOTAL PRODUCTS" styleClass="kpi-label"/>
-                    <Label text="—" styleClass="kpi-value"/>
-                </VBox>
-            </HBox>
-            <Label text="Inventory module not active" styleClass="text-muted"/>
-        </VBox>
-
-        <!-- Card 2 -->
-        <VBox styleClass="kpi-card" spacing="8" alignment="CENTER_LEFT">
-            <HBox spacing="12" alignment="CENTER_LEFT">
-                <VBox styleClass="kpi-accent-bar"
-                      style="-fx-background-color: #22C55E;"/>
-                <VBox spacing="2">
-                    <Label text="OPEN ORDERS" styleClass="kpi-label"/>
-                    <Label text="—" styleClass="kpi-value"/>
-                </VBox>
-            </HBox>
-            <Label text="Sales module not active" styleClass="text-muted"/>
-        </VBox>
-
-        <!-- Card 3 -->
-        <VBox styleClass="kpi-card" spacing="8" alignment="CENTER_LEFT">
-            <HBox spacing="12" alignment="CENTER_LEFT">
-                <VBox styleClass="kpi-accent-bar"
-                      style="-fx-background-color: #F59E0B;"/>
-                <VBox spacing="2">
-                    <Label text="ACTIVE BATCHES" styleClass="kpi-label"/>
-                    <Label text="—" styleClass="kpi-value"/>
-                </VBox>
-            </HBox>
-            <Label text="Manufacturing module not active" styleClass="text-muted"/>
-        </VBox>
-
-        <!-- Card 4 -->
-        <VBox styleClass="kpi-card" spacing="8" alignment="CENTER_LEFT">
-            <HBox spacing="12" alignment="CENTER_LEFT">
-                <VBox styleClass="kpi-accent-bar"
-                      style="-fx-background-color: #38BDF8;"/>
-                <VBox spacing="2">
-                    <Label text="RAW MATERIALS" styleClass="kpi-label"/>
-                    <Label text="—" styleClass="kpi-value"/>
-                </VBox>
-            </HBox>
-            <Label text="Inventory module not active" styleClass="text-muted"/>
-        </VBox>
-
-    </HBox>
-
-    <!-- ── Empty state ────────────────────────────────────────────── -->
-    <StackPane VBox.vgrow="ALWAYS">
-        <VBox styleClass="empty-state" alignment="CENTER" spacing="16">
-            <Label text="◈" styleClass="empty-state-icon"/>
-            <Label text="Foundation Ready" styleClass="empty-state-title"/>
-            <Label text="The application infrastructure is running successfully.&#10;Business modules will be activated in upcoming milestones."
-                   styleClass="empty-state-message"
-                   wrapText="true"
-                   maxWidth="400"/>
-        </VBox>
-    </StackPane>
-
-    <!-- ── Footer ─────────────────────────────────────────────────── -->
-    <HBox alignment="CENTER_RIGHT">
-        <Label fx:id="appVersionLabel"
-               styleClass="version-label"/>
-    </HBox>
-
-</VBox>
+</ScrollPane>

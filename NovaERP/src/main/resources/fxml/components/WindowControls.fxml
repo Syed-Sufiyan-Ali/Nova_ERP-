@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.HBox?>
+
+<!--
+    WindowControls.fxml — Custom Window Control Buttons
+    Phase 1.3B
+
+    Included inside the header HBox of MainWindow.fxml.
+    Controller: app.controllers.WindowControlsController
+-->
+<HBox
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="app.controllers.WindowControlsController"
+    styleClass="window-controls"
+    spacing="0"
+    alignment="CENTER">
+
+    <Button
+        styleClass="wc-btn wc-btn--minimize"
+        text="—"
+        onAction="#onMinimize"
+        focusTraversable="false"
+        mnemonicParsing="false"/>
+
+    <Button
+        fx:id="maximizeBtn"
+        styleClass="wc-btn wc-btn--maximize"
+        text="□"
+        onAction="#onMaximize"
+        focusTraversable="false"
+        mnemonicParsing="false"/>
+
+    <Button
+        styleClass="wc-btn wc-btn--close"
+        text="✕"
+        onAction="#onClose"
+        focusTraversable="false"
+        mnemonicParsing="false"/>
+
+</HBox>

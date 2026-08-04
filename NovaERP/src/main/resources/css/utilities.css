@@ -1,0 +1,17 @@
+/* utilities.css */
+.text-center { -fx-alignment: center; -fx-text-alignment: center; }
+.text-right { -fx-alignment: center-right; -fx-text-alignment: right; }
+.text-left { -fx-alignment: center-left; -fx-text-alignment: left; }
+
+.text-bold { -fx-font-weight: bold; }
+.text-success { -fx-text-fill: -fx-success; }
+.text-danger { -fx-text-fill: -fx-danger; }
+.text-warning { -fx-text-fill: -fx-warning; }
+
+.m-0 { -fx-margin: 0; }
+.p-0 { -fx-padding: 0; }
+.p-sm { -fx-padding: -fx-spacing-sm; }
+.p-md { -fx-padding: -fx-spacing-md; }
+.p-lg { -fx-padding: -fx-spacing-lg; }
+
+.spacer { -fx-hgrow: always; -fx-vgrow: always; }

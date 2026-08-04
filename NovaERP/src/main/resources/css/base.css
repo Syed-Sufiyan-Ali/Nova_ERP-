@@ -104,3 +104,25 @@ ScrollPane > .viewport {
 
 .text-bold  { -fx-font-weight: bold; }
 .text-upper { /* JavaFX does not support text-transform; apply in controller */ }
+
+.header-1 {
+    -fx-font-size: -nova-font-size-xxl;
+    -fx-font-weight: bold;
+    -fx-text-fill: -nova-text-primary;
+}
+
+.header-2 {
+    -fx-font-size: -nova-font-size-xl;
+    -fx-font-weight: bold;
+    -fx-text-fill: -nova-text-primary;
+}
+
+.header-3 {
+    -fx-font-size: -nova-font-size-lg;
+    -fx-font-weight: bold;
+    -fx-text-fill: -nova-text-primary;
+}
+.small-text {
+    -fx-font-size: -nova-font-size-xs;
+    -fx-text-fill: -nova-text-secondary;
+}

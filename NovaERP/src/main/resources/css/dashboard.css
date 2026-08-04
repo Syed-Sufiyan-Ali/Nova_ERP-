@@ -1,198 +1,315 @@
-/*
- * dashboard.css — Dashboard Screen Styles
- *
- * KPI cards, section headers, activity table, quick actions.
- * Loaded in addition to theme/base/layout/components.
- */
+/* ═══════════════════════════════════════════════════════════════════════
+   dashboard.css — Phase 1.4 Dashboard Module
+   Extends the base card/component system; never re-declares tokens.
+   ═══════════════════════════════════════════════════════════════════════ */
 
-/* ── Page root ────────────────────────────────────────────────────── */
+/* ── Dashboard root ───────────────────────────────────────────────────── */
+
 .dashboard-root {
-    -fx-background-color: -nova-bg-primary;
-    -fx-padding: 24px;
-    -fx-spacing: 20px;
+    -fx-background-color: -bg-app;
 }
 
-/* ── Page header row ──────────────────────────────────────────────── */
-.dashboard-page-title {
-    -fx-text-fill: -nova-text-primary;
-    -fx-font-size: -nova-font-size-xl;
+.dashboard-scroll {
+    -fx-background-color: -bg-app;
+    -fx-background: -bg-app;
+    -fx-padding: 0;
+}
+
+.dashboard-scroll > .viewport {
+    -fx-background-color: -bg-app;
+}
+
+.dashboard-content {
+    -fx-spacing: 28px;
+    -fx-padding: 32px;
+    -fx-background-color: -bg-app;
+}
+
+/* ── Welcome header ───────────────────────────────────────────────────── */
+
+.welcome-header {
+    -fx-padding: 0 0 8px 0;
+}
+
+.welcome-greeting {
+    -fx-font-size: 22px;
     -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
 }
 
-.dashboard-page-subtitle {
-    -fx-text-fill: -nova-text-secondary;
-    -fx-font-size: -nova-font-size-sm;
+.welcome-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: -text-secondary;
 }
 
-/* ── Section label ────────────────────────────────────────────────── */
-.section-label {
-    -fx-text-fill: -nova-text-muted;
-    -fx-font-size: -nova-font-size-xs;
-    -fx-font-weight: bold;
-    -fx-padding: 0 0 2px 0;
+.welcome-date {
+    -fx-font-size: 13px;
+    -fx-text-fill: -text-secondary;
+    -fx-font-weight: 600;
 }
 
-/* ════════════════════════════════════════════════════════════════════
-   KPI CARDS
-   ════════════════════════════════════════════════════════════════════ */
+/* ── Section header ───────────────────────────────────────────────────── */
+
+.section-header {
+    -fx-padding: 0 0 4px 0;
+    -fx-border-color: transparent transparent -border-color transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.section-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -text-secondary;
+}
+
+/* ── KPI Cards ────────────────────────────────────────────────────────── */
+
+.kpi-grid {
+    -fx-hgap: 16px;
+    -fx-vgap: 16px;
+}
 
 .kpi-card {
-    -fx-background-color: -nova-bg-card;
-    -fx-background-radius: -nova-radius-lg;
-    -fx-border-color: -nova-border;
-    -fx-border-width: 1px;
-    -fx-border-radius: -nova-radius-lg;
-    -fx-effect: -nova-shadow-sm;
-    -fx-padding: 18px 20px;
-    -fx-spacing: 12px;
-    -fx-pref-height: 120px;
-    -fx-min-height: 120px;
+    -fx-background-color: -bg-card;
+    -fx-background-radius: -radius-md;
+    -fx-border-color: -border-color;
+    -fx-border-radius: -radius-md;
+    -fx-effect: dropshadow(gaussian, -shadow-color-sm, 8, 0, 0, 2);
+    -fx-padding: 20px;
+    -fx-min-width: 160px;
+    -fx-min-width:160px;
+    -fx-max-width:Infinity;
+    -fx-cursor: hand;
 }
 
 .kpi-card:hover {
-    -fx-background-color: -nova-bg-elevated;
-    -fx-border-color: -nova-border-light;
-    -fx-effect: -nova-shadow-md;
+    -fx-border-color: -border-color-strong;
+    -fx-effect: dropshadow(gaussian, -shadow-color-md, 14, 0, 0, 4);
 }
 
-/* Colored left accent stripe */
-.kpi-accent-stripe {
-    -fx-background-radius: -nova-radius-pill;
-    -fx-pref-width: 4px;
-    -fx-min-width: 4px;
-    -fx-max-width: 4px;
-    -fx-pref-height: 44px;
-    -fx-min-height: 44px;
-    -fx-max-height: 44px;
-}
-
-.kpi-accent-stripe--blue   { -fx-background-color: -nova-accent; }
-.kpi-accent-stripe--green  { -fx-background-color: -nova-success; }
-.kpi-accent-stripe--orange { -fx-background-color: -nova-warning; }
-.kpi-accent-stripe--cyan   { -fx-background-color: -nova-info; }
-.kpi-accent-stripe--red    { -fx-background-color: -nova-error; }
-.kpi-accent-stripe--purple { -fx-background-color: #A855F7; }
-
-/* Icon circle */
-.kpi-icon-circle {
-    -fx-background-radius: -nova-radius-md;
+.kpi-icon-box {
     -fx-min-width: 40px;
     -fx-min-height: 40px;
-    -fx-max-width: 40px;
-    -fx-max-height: 40px;
+    -fx-pref-width: 40px;
+    -fx-pref-height: 40px;
+    -fx-background-radius: -radius-sm;
     -fx-alignment: center;
 }
 
-.kpi-icon-circle--blue   { -fx-background-color: -nova-accent-subtle; }
-.kpi-icon-circle--green  { -fx-background-color: -nova-success-bg; }
-.kpi-icon-circle--orange { -fx-background-color: -nova-warning-bg; }
-.kpi-icon-circle--cyan   { -fx-background-color: -nova-info-bg; }
-.kpi-icon-circle--red    { -fx-background-color: -nova-error-bg; }
+.kpi-icon-box--blue    { -fx-background-color: -accent-muted; }
+.kpi-icon-box--green   { -fx-background-color: -success-muted; }
+.kpi-icon-box--orange  { -fx-background-color: -warning-muted; }
+.kpi-icon-box--red     { -fx-background-color: -danger-muted; }
 
 .kpi-icon {
-    -fx-font-size: 18px;
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
 }
 
-.kpi-icon--blue   { -fx-text-fill: -nova-accent; }
-.kpi-icon--green  { -fx-text-fill: -nova-success; }
-.kpi-icon--orange { -fx-text-fill: -nova-warning; }
-.kpi-icon--cyan   { -fx-text-fill: -nova-info; }
-.kpi-icon--red    { -fx-text-fill: -nova-error; }
-.kpi-icon--purple { -fx-text-fill: #A855F7; }
-
-.kpi-label {
-    -fx-text-fill: -nova-text-muted;
-    -fx-font-size: -nova-font-size-xs;
-    -fx-font-weight: bold;
-}
+.kpi-icon--blue   { -fx-text-fill: -accent; }
+.kpi-icon--green  { -fx-text-fill: -success; }
+.kpi-icon--orange { -fx-text-fill: -warning; }
+.kpi-icon--red    { -fx-text-fill: -danger; }
 
 .kpi-value {
-    -fx-text-fill: -nova-text-primary;
-    -fx-font-size: -nova-font-size-xxl;
+    -fx-font-size: 28px;
     -fx-font-weight: bold;
+    -fx-text-fill: -text-primary;
 }
 
-.kpi-delta {
-    -fx-font-size: -nova-font-size-xs;
+.kpi-title {
+    -fx-font-size: 12px;
+    -fx-text-fill: -text-secondary;
+    -fx-font-weight: 600;
+}
+
+.kpi-trend {
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+}
+
+.kpi-trend--up   { -fx-text-fill: -success; }
+.kpi-trend--down { -fx-text-fill: -danger; }
+.kpi-trend--flat { -fx-text-fill: -text-muted; }
+
+/* ── Lower section panels ─────────────────────────────────────────────── */
+
+.panel-card {
+    -fx-background-color: -bg-card;
+    -fx-background-radius: -radius-md;
+    -fx-border-color: -border-color;
+    -fx-border-radius: -radius-md;
+    -fx-effect: dropshadow(gaussian, -shadow-color-sm, 8, 0, 0, 2);
+}
+
+.panel-header {
+    -fx-padding: 16px 20px 12px 20px;
+    -fx-border-color: transparent transparent -border-color transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.panel-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -text-primary;
+}
+
+.panel-badge {
+    -fx-background-color: -accent-muted;
+    -fx-background-radius: 10px;
+    -fx-text-fill: -accent;
+    -fx-font-size: 10px;
     -fx-font-weight: bold;
+    -fx-padding: 2px 8px;
 }
 
-.kpi-delta--up   { -fx-text-fill: -nova-success; }
-.kpi-delta--down { -fx-text-fill: -nova-error; }
-.kpi-delta--flat { -fx-text-fill: -nova-text-muted; }
-
-.kpi-footer {
-    -fx-text-fill: -nova-text-muted;
-    -fx-font-size: -nova-font-size-xs;
+.panel-body {
+    -fx-padding: 8px 0;
 }
 
-/* ════════════════════════════════════════════════════════════════════
-   SYSTEM STATUS CARD
-   ════════════════════════════════════════════════════════════════════ */
+/* ── Recent activity list ─────────────────────────────────────────────── */
 
-.system-status-row {
+.activity-row {
+    -fx-padding: 10px 20px;
+    -fx-spacing: 14px;
     -fx-alignment: center-left;
-    -fx-spacing: 8px;
-    -fx-padding: 5px 0;
+    -fx-cursor: hand;
 }
 
-.status-dot {
-    -fx-font-size: 9px;
+.activity-row:hover {
+    -fx-background-color: -bg-hover;
 }
 
-.status-dot--ok      { -fx-text-fill: -nova-success; }
-.status-dot--warn    { -fx-text-fill: -nova-warning; }
-.status-dot--error   { -fx-text-fill: -nova-error; }
-
-.status-row-label {
-    -fx-text-fill: -nova-text-secondary;
-    -fx-font-size: -nova-font-size-sm;
+.activity-dot {
+    -fx-min-width: 8px;
+    -fx-min-height: 8px;
+    -fx-max-width: 8px;
+    -fx-max-height: 8px;
+    -fx-background-radius: 4px;
 }
 
-.status-row-value {
-    -fx-text-fill: -nova-text-primary;
-    -fx-font-size: -nova-font-size-sm;
-    -fx-font-weight: bold;
+.activity-dot--blue   { -fx-background-color: -accent; }
+.activity-dot--green  { -fx-background-color: -success; }
+.activity-dot--orange { -fx-background-color: -warning; }
+.activity-dot--red    { -fx-background-color: -danger; }
+.activity-dot--gray   { -fx-background-color: -text-muted; }
+
+.activity-title {
+    -fx-font-size: 13px;
+    -fx-text-fill: -text-primary;
+    -fx-font-weight: 500;
 }
 
-/* ════════════════════════════════════════════════════════════════════
-   QUICK ACTIONS CARD
-   ════════════════════════════════════════════════════════════════════ */
+.activity-module {
+    -fx-font-size: 11px;
+    -fx-text-fill: -text-secondary;
+}
+
+.activity-time {
+    -fx-font-size: 11px;
+    -fx-text-fill: -text-muted;
+    -fx-alignment: center-right;
+}
+
+/* ── System status panel ──────────────────────────────────────────────── */
+
+.status-row {
+    -fx-padding: 10px 20px;
+    -fx-spacing: 12px;
+    -fx-alignment: center-left;
+}
+
+.status-row:hover {
+    -fx-background-color: -bg-hover;
+}
+
+.status-indicator {
+    -fx-min-width: 10px;
+    -fx-min-height: 10px;
+    -fx-max-width: 10px;
+    -fx-max-height: 10px;
+    -fx-background-radius: 5px;
+}
+
+.status-indicator--ok      { -fx-background-color: -success; }
+.status-indicator--warning { -fx-background-color: -warning; }
+.status-indicator--error   { -fx-background-color: -danger; }
+
+.status-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: -text-primary;
+    -fx-font-weight: 500;
+}
+
+.status-value {
+    -fx-font-size: 12px;
+    -fx-text-fill: -text-secondary;
+}
+
+/* ── Quick actions ────────────────────────────────────────────────────── */
+
+.quick-actions-wrap {
+    -fx-padding: 16px 20px;
+    -fx-hgap: 10px;
+    -fx-vgap: 10px;
+}
 
 .quick-action-btn {
-    -fx-background-color: -nova-bg-elevated;
-    -fx-text-fill: -nova-text-secondary;
-    -fx-font-size: -nova-font-size-sm;
-    -fx-padding: 10px 14px;
-    -fx-background-radius: -nova-radius-md;
+    -fx-background-color: -bg-elevated;
+    -fx-text-fill: -text-primary;
+    -fx-background-radius: -radius-sm;
+    -fx-border-color: -border-color;
+    -fx-border-radius: -radius-sm;
+    -fx-padding: 9px 14px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
     -fx-cursor: hand;
-    -fx-border-color: -nova-border;
-    -fx-border-width: 1px;
-    -fx-border-radius: -nova-radius-md;
-    -fx-alignment: center;
-    -fx-pref-width: 100px;
-    -fx-pref-height: 64px;
-    -fx-graphic-text-gap: 4px;
-    -fx-content-display: top;
+    -fx-pref-width: 120px;
 }
 
 .quick-action-btn:hover {
-    -fx-background-color: -nova-accent-subtle;
-    -fx-text-fill: -nova-text-accent;
-    -fx-border-color: -nova-accent;
+    -fx-background-color: -accent-muted;
+    -fx-border-color: -accent;
+    -fx-text-fill: -accent;
 }
 
-/* ════════════════════════════════════════════════════════════════════
-   EMPTY STATE
-   ════════════════════════════════════════════════════════════════════ */
+.quick-action-btn:pressed {
+    -fx-background-color: -accent;
+    -fx-text-fill: -text-on-dark;
+}
 
-.empty-state-icon  { -fx-text-fill: -nova-text-muted; -fx-font-size: 42px; }
-.empty-state-title { -fx-text-fill: -nova-text-secondary; -fx-font-size: -nova-font-size-lg; -fx-font-weight: bold; }
-.empty-state-msg   { -fx-text-fill: -nova-text-muted; -fx-font-size: -nova-font-size-sm; -fx-wrap-text: true; -fx-text-alignment: center; }
+/* ── Empty state ──────────────────────────────────────────────────────── */
 
-/* ── Version footer ───────────────────────────────────────────────── */
-.version-label {
-    -fx-text-fill: -nova-text-muted;
-    -fx-font-size: -nova-font-size-xs;
+.empty-state {
+    -fx-alignment: center;
+    -fx-padding: 40px;
+    -fx-spacing: 12px;
+}
+
+.empty-state-icon {
+    -fx-font-size: 36px;
+    -fx-text-fill: -text-muted;
+}
+
+.empty-state-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -text-secondary;
+}
+
+.empty-state-message {
+    -fx-font-size: 12px;
+    -fx-text-fill: -text-muted;
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+    -fx-max-width: 280px;
+}
+.dashboard-content {
+    -fx-fill-width: true;
+}
+.quick-action-btn:focused{
+    -fx-border-color:-accent;
+}
+.panel-card:hover{
+    -fx-effect:dropshadow(gaussian,-shadow-color-md,16,0,0,4);
 }

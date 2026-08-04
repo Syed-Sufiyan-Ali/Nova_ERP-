@@ -15,11 +15,12 @@ public final class UIConstants {
     public static final String FXML_DASHBOARD      = "/fxml/Dashboard.fxml";
 
     // ── CSS Paths (classpath-relative) ────────────────────────────────
-    public static final String CSS_THEME           = "/css/theme.css";
-    public static final String CSS_BASE            = "/css/base.css";
-    public static final String CSS_LAYOUT          = "/css/layout.css";
-    public static final String CSS_COMPONENTS      = "/css/components.css";
-    public static final String CSS_DASHBOARD       = "/css/dashboard.css";
+public static final String CSS_THEME           = "/css/theme.css";
+public static final String CSS_BASE            = "/css/base.css";
+public static final String CSS_LAYOUT          = "/css/layout.css";
+public static final String CSS_COMPONENTS      = "/css/components.css";
+public static final String CSS_DASHBOARD       = "/css/dashboard.css";
+public static final String CSS_WINDOW_CONTROLS = "/css/window-controls.css";
 
     // ── CSS Style Classes ─────────────────────────────────────────────
     public static final String STYLE_CARD              = "card";

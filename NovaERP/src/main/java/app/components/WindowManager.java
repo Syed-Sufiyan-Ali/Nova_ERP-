@@ -470,4 +470,11 @@ public final class WindowManager {
             Platform.runLater(action);
         }
     }
+    public void minimize() {
+    minimizeWindow();
+}
+
+public void toggleMaximize() {
+    toggleMaximizeWindow();
+}
 }

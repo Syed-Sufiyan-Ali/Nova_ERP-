@@ -1,0 +1,76 @@
+/*
+ * window-controls.css — Custom Window Control Buttons
+ * Phase 1.3B
+ *
+ * Loaded alongside the main stylesheet chain.
+ * All color values reference tokens defined in theme.css.
+ */
+
+/* ── Container ────────────────────────────────────────────────────── */
+.window-controls {
+    -fx-padding: 0 0 0 4px;
+}
+
+/* ── Shared button base ───────────────────────────────────────────── */
+.wc-btn {
+    -fx-background-color:  transparent;
+    -fx-text-fill:         -nova-text-muted;
+    -fx-font-size:         12px;
+    -fx-min-width:         42px;
+    -fx-max-width:         42px;
+    -fx-min-height:        36px;
+    -fx-max-height:        36px;
+    -fx-background-radius: 0;
+    -fx-border-width:      0;
+    -fx-cursor:            hand;
+    -fx-alignment:         center;
+}
+
+.wc-btn:hover {
+    -fx-background-color: -nova-bg-hover;
+    -fx-text-fill:        -nova-text-primary;
+}
+
+.wc-btn:pressed {
+    -fx-background-color: -nova-bg-active;
+}
+
+/* ── Minimize ─────────────────────────────────────────────────────── */
+.wc-btn--minimize:hover {
+    -fx-background-color: -nova-bg-hover;
+    -fx-text-fill:        -nova-text-primary;
+}
+
+/* ── Maximize / Restore ───────────────────────────────────────────── */
+.wc-btn--maximize:hover {
+    -fx-background-color: -nova-bg-hover;
+    -fx-text-fill:        -nova-text-primary;
+}
+
+/* ── Close ────────────────────────────────────────────────────────── */
+.wc-btn--close:hover {
+    -fx-background-color: #C42B1C;
+    -fx-text-fill:        white;
+}
+
+.wc-btn--close:pressed {
+    -fx-background-color: #A32316;
+    -fx-text-fill:        white;
+}
+/* ───────────────────────────────────────────────
+   Window Title Bar
+   ─────────────────────────────────────────────── */
+
+.window-title-bar {
+    -fx-background-color: -nova-bg-header;
+    -fx-padding: 4px 8px;
+    -fx-alignment: center-right;
+    -fx-spacing: 0;
+}
+
+.window-title-label {
+    -fx-text-fill: -nova-text-primary;
+    -fx-font-size: -nova-font-size-sm;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 0 8px;
+}

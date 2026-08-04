@@ -133,8 +133,10 @@ public class MainWindowController extends BaseController {
 
             log.debug("Content screen loaded: {}", route);
         } catch (Exception e) {
-            log.error("Failed to load content screen: {}", route, e);
-        }
+    System.err.println("========== DASHBOARD LOAD ERROR ==========");
+    e.printStackTrace();
+    System.err.println("==========================================");
+}
     }
 
     private void applyPageCss(javafx.scene.Parent node, String cssPath) {
